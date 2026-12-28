@@ -3,30 +3,30 @@
 > Quantitative Indian Mainboard and SME IPO listing-price forecasts, SEBI category-wise allotment odds, Multi-PAN INR Capital Optimizer, anchor-book analytics, and RHP governance red-flag scans by Bolia AI ventures. **Strictly excludes Grey Market Premium (GMP), Kostak, and Subject-to-Sauda.**
 
 - Live Dashboard: https://palashbolia91.github.io/ipochanakya/
-- Latest Snapshot: 2026-12-29 03:47 IST (target date: 2026-12-29)
+- Latest Snapshot: 2026-12-29 03:57 IST (target date: 2026-12-29)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
 ## Verified Model & Dataset Summary
 - Dataset Coverage: 730 historical Indian IPOs (248 Mainboard, 482 SME) (2025-01-01 to 2026-12-28)
 - Walk-Forward Holdout: 250 unseen Indian IPOs (2026-06-29 to 2026-12-28)
-- Listing Price Error (MAPE): 9.74% (median APE: 6.15%)
-- Within ±10% of Actual Listing Price: 66.8%
-- Win/Loss Directional Accuracy: 76.8%
-- R² (Gain %): +0.5228 | Spearman Rank Correlation: 0.7020 | ROC-AUC (Positive Listing): 0.8122
-- APPLY Signal Precision (>0% listing): 87.0% (n=92, avg gain +33.89% per allotted IPO, before allotment odds)
-- Mainboard Walk-Forward: MAPE 8.68%, Dir Acc 79.8%, n=114
-- SME Walk-Forward: MAPE 10.63%, Dir Acc 74.3%, n=136 (note: NSE SME has a +90% listing-day price cap)
+- Listing Price Error (MAPE): 9.89% (median APE: 5.98%)
+- Within ±10% of Actual Listing Price: 66.4%
+- Win/Loss Directional Accuracy: 76.0%
+- R² (Gain %): +0.5144 | Spearman Rank Correlation: 0.6962 | ROC-AUC (Positive Listing): 0.8092
+- APPLY Signal Precision (>0% listing): 85.4% (n=96, avg gain +32.62% per allotted IPO, before allotment odds)
+- Mainboard Walk-Forward: MAPE 9.07%, Dir Acc 78.1%, n=114
+- SME Walk-Forward: MAPE 10.57%, Dir Acc 74.3%, n=136 (note: NSE SME has a +90% listing-day price cap)
 
 ## Current Open IPO Snapshot
-- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 37.55x, Predicted Listing ₹95.90 (+18.4%), Listing Pop Odds 86.7%, Signal: **APPLY**
-- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 0.33x, Predicted Listing ₹115.19 (+8.7%), Listing Pop Odds 69.5%, Signal: **SELECTIVE**
-- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 2.71x, Predicted Listing ₹52.25 (-8.3%), Listing Pop Odds 19.9%, Signal: **AVOID**
-- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 1.56x, Predicted Listing ₹290.63 (+9.7%), Listing Pop Odds 72.0%, Signal: **SELECTIVE**
+- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 37.55x, Predicted Listing ₹95.87 (+18.4%), Listing Pop Odds 86.4%, Signal: **APPLY**
+- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 0.33x, Predicted Listing ₹115.44 (+8.9%), Listing Pop Odds 70.2%, Signal: **SELECTIVE**
+- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 2.71x, Predicted Listing ₹52.29 (-8.3%), Listing Pop Odds 20.1%, Signal: **AVOID**
+- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 1.56x, Predicted Listing ₹290.89 (+9.8%), Listing Pop Odds 72.2%, Signal: **SELECTIVE**
 
 ## Recent Track Record (Last 15 Listed)
 - HIT/CLOSE: 13 of 15 (HIT: 12, CLOSE: 1, MISS: 2)
-- Average Listing Price Error (APE): 5.79%
+- Average Listing Price Error (APE): 5.54%
 
 ## Core Tools on the Dashboard
 - **Today's Action:** Live open IPO forecasts, D1→D3 trajectory sparklines, SEBI category-wise allotment odds, and Multi-PAN ₹ Capital Optimizer (1–5 PANs, ₹15K–₹50L presets, 4:30 PM IST mandate reminder `.ics` export).
