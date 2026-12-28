@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chanakya 101 · How IPO Chanakya.AI Works (Simple 1-Page Guide)</title>
+<!-- Google Analytics 4 (public Measurement ID) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W9N3GK1RB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6W9N3GK1RB');
+</script>
+<link rel="icon" type="image/png" href="./favicon.png" />
+<link rel="apple-touch-icon" href="./logo.png" />
+<link rel="canonical" href="https://palashbolia91.github.io/ipochanakya/101.html" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Bolia AI ventures" />
+<meta name="theme-color" id="metaThemeColor" content="#050506" />
+<meta name="description" content="Chanakya 101 — A simple, jargon-free 1-page guide to how IPO Chanakya.AI checks Indian IPOs using real facts (zero rumours, no GMP) across 730+ past IPOs." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Chanakya 101 · How IPO Chanakya.AI Works (Simple 1-Page Guide)" />
+<meta property="og:description" content="Chanakya 101 — A simple, jargon-free 1-page guide to how IPO Chanakya.AI checks Indian IPOs using real facts (zero rumours, no GMP) across 730+ past IPOs." />
+<meta property="og:url" content="https://palashbolia91.github.io/ipochanakya/101.html" />
+<meta property="og:image" content="https://palashbolia91.github.io/ipochanakya/og-image.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rozha+One&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet" /></noscript>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #050506; --card: #0F0F13; --soft: #15151B; --border: rgba(255,255,255,0.10);
+    --fg: #F8F8FA; --muted: #A6A6AF; --gold: #ECCB92; --gold-ink: #09090B;
+    --green: #34D399; --green-bg: rgba(52,211,153,0.12); --green-bd: rgba(52,211,153,0.34);
+    --amber: #ECCB92; --amber-bg: rgba(236,203,146,0.12); --amber-bd: rgba(236,203,146,0.36);
+    --red: #F07178; --red-bg: rgba(240,113,120,0.12); --red-bd: rgba(240,113,120,0.34);
+    --blue: #93CBFA; --blue-bg: rgba(147,203,250,0.11); --blue-bd: rgba(147,203,250,0.30);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #F6F5F1; --card: #FFFFFF; --soft: #EFECE5; --border: #DFDACE;
+    --fg: #111113; --muted: #5A574F; --gold: #9A712C; --gold-ink: #FFFFFF;
+    --green: #12704E; --green-bg: rgba(21,127,88,0.10); --green-bd: rgba(21,127,88,0.30);
+    --amber: #8C6420; --amber-bg: rgba(154,113,44,0.10); --amber-bd: rgba(154,113,44,0.32);
+    --red: #B43434; --red-bg: rgba(190,59,59,0.09); --red-bd: rgba(190,59,59,0.28);
+    --blue: #1D5E96; --blue-bg: rgba(29,94,150,0.09); --blue-bd: rgba(29,94,150,0.26);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.48; }
+  body {
+    background-image: radial-gradient(ellipse 70% 260px at 50% -80px, rgba(236,203,146,0.10), transparent 72%);
+    background-repeat: no-repeat;
+  }
+  :root[data-theme="light"] body {
+    background-image: radial-gradient(ellipse 65% 240px at 50% -80px, rgba(154,113,44,0.08), transparent 72%);
+  }
+  .page { max-width: 920px; margin: 0 auto; padding: 16px 16px 28px; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+  .brand img { width: 42px; height: 42px; object-fit: contain; }
+  .brand-title { font-family: "Rozha One", Georgia, serif; font-size: 22px; line-height: 1; }
+  .brand-sub { font-size: 10px; font-weight: 800; letter-spacing: 0.09em; color: var(--gold); margin-top: 3px; }
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; transition: border-color 140ms ease; }
+  .btn:hover { border-color: var(--gold); }
+  .btn-gold { background: var(--gold); color: var(--gold-ink); border-color: transparent; }
+  .btn-gold:hover { opacity: 0.92; }
+
+  .hero { margin-top: 16px; padding: 18px 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); }
+  .eyebrow { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); background: var(--blue-bg); border: 1px solid var(--blue-bd); }
+  h1 { margin: 10px 0 6px; font-family: "Rozha One", Georgia, serif; font-size: clamp(26px, 4.4vw, 34px); font-weight: 400; line-height: 1.12; }
+  .lead { margin: 0; color: var(--muted); font-size: 14px; max-width: 68ch; }
+  .promises { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .promise { padding: 10px 12px; border-radius: 12px; background: var(--soft); border: 1px solid var(--border); font-size: 12.5px; }
+  .promise strong { display: block; color: var(--fg); font-size: 12.5px; margin-bottom: 2px; }
+  .promise span { color: var(--muted); font-size: 11.5px; }
+
+  section { margin-top: 14px; padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); }
+  h2 { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: var(--amber-bg); border: 1px solid var(--amber-bd); color: var(--gold); font-size: 11.5px; font-weight: 800; flex-shrink: 0; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .step { padding: 12px; border-radius: 12px; background: var(--soft); border: 1px solid var(--border); }
+  .step-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+  .step h3 { margin: 4px 0 4px; font-size: 13px; font-weight: 700; }
+  .step p { margin: 0; font-size: 11.8px; color: var(--muted); line-height: 1.42; }
+
+  .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; margin-top: 14px; }
+  .two-col > section { margin-top: 0; }
+
+  .badges { display: grid; gap: 8px; }
+  .badge-row { display: grid; grid-template-columns: 92px 1fr; align-items: start; gap: 10px; padding: 9px 11px; border-radius: 12px; background: var(--soft); border: 1px solid var(--border); font-size: 12px; }
+  .pill { display: inline-block; text-align: center; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; }
+  .p-apply { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-bd); }
+  .p-sel { color: var(--amber); background: var(--amber-bg); border: 1px solid var(--amber-bd); }
+  .p-avoid { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-bd); }
+  .badge-row strong { display: block; font-size: 12.2px; color: var(--fg); }
+  .badge-row span { color: var(--muted); font-size: 11.5px; }
+
+  .tip-box { padding: 11px 12px; border-radius: 12px; background: var(--soft); border: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+  .tip-box strong { color: var(--fg); }
+  .example { margin-top: 8px; padding: 9px 11px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--border); font-size: 11.8px; color: var(--fg); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .stat { padding: 11px 12px; border-radius: 12px; background: var(--soft); border: 1px solid var(--border); }
+  .stat-val { font-size: 19px; font-weight: 800; color: var(--fg); line-height: 1.15; }
+  .stat-lbl { font-size: 11.5px; font-weight: 700; color: var(--gold); margin-top: 2px; }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .routine { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .r-item { padding: 9px 11px; border-radius: 11px; background: var(--soft); border: 1px solid var(--border); font-size: 11.8px; color: var(--muted); }
+  .r-item strong { display: block; color: var(--fg); font-size: 12px; margin-bottom: 2px; }
+
+  .honest { margin-top: 10px; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--amber-bd); background: var(--amber-bg); font-size: 11.5px; color: var(--fg); }
+  .foot { margin-top: 12px; text-align: center; font-size: 11px; color: var(--muted); }
+  .foot a { color: var(--gold); text-decoration: none; font-weight: 600; }
+  .foot a:hover { text-decoration: underline; }
+
+  @media (max-width: 720px) {
+    .promises, .steps, .stats, .routine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr; }
+    .hero { padding: 15px 14px; }
+    section { padding: 13px 14px; }
+  }
+  @media (max-width: 440px) {
+    .promises, .steps, .routine { grid-template-columns: 1fr; }
+    .badge-row { grid-template-columns: 84px 1fr; gap: 8px; }
+  }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    :root, :root[data-theme="dark"] {
+      --bg: #FFFFFF; --card: #FFFFFF; --soft: #F7F6F2; --border: #D9D6CE;
+      --fg: #111113; --muted: #4C4A44; --gold: #8A611C; --gold-ink: #FFFFFF;
+      --green: #12704E; --green-bg: #ECFDF5; --green-bd: #86EFAC;
+      --amber: #8A611C; --amber-bg: #FFFBEB; --amber-bd: #FCD34D;
+      --red: #B43434; --red-bg: #FEF2F2; --red-bd: #FCA5A5;
+      --blue: #1D5E96; --blue-bg: #EFF6FF; --blue-bd: #93C5FD;
+    }
+    body { background: #FFFFFF !important; font-size: 11px; }
+    .page { max-width: 100%; padding: 0; }
+    .actions { display: none !important; }
+    .topbar { padding-bottom: 8px; }
+    .hero, section { margin-top: 9px; padding: 10px 12px; break-inside: avoid; }
+    .two-col { margin-top: 9px; gap: 9px; }
+    .promises, .steps, .stats, .routine { gap: 7px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="./logo-128.webp" alt="IPO Chanakya.AI" width="42" height="42" />
+      <div>
+        <div class="brand-title">IPO Chanakya<span style="color:var(--gold)">.AI</span></div>
+        <div class="brand-sub">NO GMP. ONLY EVIDENCE.</div>
+      </div>
+    </a>
+    <div class="actions">
+      <button type="button" class="btn" id="themeBtn" aria-label="Switch theme">Light</button>
+      <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn btn-gold" href="./">← Live IPOs</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="eyebrow">Chanakya 101 · 60-Second Guide</span>
+      <h1>How IPO Chanakya.AI helps you decide on an IPO — in plain English.</h1>
+      <p class="lead">
+        When a new company opens its IPO, everyone shares guesses and rumours. <strong>IPO Chanakya.AI skips the noise.</strong>
+        It checks real facts about the company and how eager investors actually are, then estimates where the stock could open on listing day — and your real chances of getting shares.
+      </p>
+      <div class="promises">
+        <div class="promise"><strong>Zero Rumours (No GMP)</strong><span>We never use unofficial street prices or WhatsApp tips.</span></div>
+        <div class="promise"><strong>Honest Report Card</strong><span>Every past guess is saved and graded against the real listing.</span></div>
+        <div class="promise"><strong>Fresh 5× Every Weekday</strong><span>Updates at 9:00, 2:30, 3:30, 5:00 &amp; 8:00 PM IST.</span></div>
+      </div>
+    </div>
+
+    <section>
+      <h2><span class="num">1</span> How Chanakya decides (4 simple steps)</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-tag">Step 1 · Demand</div>
+          <h3>Watch the crowd</h3>
+          <p>How many times are big funds, wealthy buyers, and everyday investors applying? Real money speaks louder than hype.</p>
+        </div>
+        <div class="step">
+          <div class="step-tag">Step 2 · Company</div>
+          <h3>Check the basics</h3>
+          <p>Is the company making steady profit, carrying low debt, and priced fairly? Did trusted big funds buy in early (anchor round)?</p>
+        </div>
+        <div class="step">
+          <div class="step-tag">Step 3 · Mood</div>
+          <h3>Check the market</h3>
+          <p>Even a good IPO can open softly on a shaky week. We check whether the Indian stock market is calm or nervous right now.</p>
+        </div>
+        <div class="step">
+          <div class="step-tag">Step 4 · Verdict</div>
+          <h3>Ask two questions</h3>
+          <p>First: <em>is it likely to open in profit?</em> Second: <em>if it goes up (or down), by roughly how much?</em> Then we combine both answers.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section>
+        <h2><span class="num">2</span> What the 3 badges mean</h2>
+        <div class="badges">
+          <div class="badge-row">
+            <span class="pill p-apply">APPLY</span>
+            <div><strong>Looks strong for listing day</strong><span>Our estimate expects a solid gain (+10% or more) and strong odds of opening in profit.</span></div>
+          </div>
+          <div class="badge-row">
+            <span class="pill p-sel">SELECTIVE</span>
+            <div><strong>Decent, not a slam dunk</strong><span>Modest expected upside (+3% to +10%). Worth considering only if you are happy with smaller gains or holding longer.</span></div>
+          </div>
+          <div class="badge-row">
+            <span class="pill p-avoid">AVOID</span>
+            <div><strong>Weak setup — easy skip</strong><span>Little expected upside or higher risk of opening flat/negative. Skipping saves your cash for better IPOs.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="num">3</span> Profit guess vs. lottery odds</h2>
+        <div class="tip-box">
+          <strong>Getting allotted matters just as much as the gain.</strong>
+          When a great IPO is super crowded, you might win shares only 1 in 10 times. That’s why we show <strong>Average Profit (after odds)</strong> — so you can compare a crowded blockbuster against a quieter good IPO fairly.
+          <div class="example">
+            <strong>Quick example:</strong> If 1 lot could make <strong>₹1,000</strong> and your chance of winning is <strong>1 in 10 (10%)</strong>, your average profit per try is <strong>₹100</strong>.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section>
+      <h2><span class="num">4</span> Our real report card (checked on past IPOs Chanakya had never seen)</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-val">730+</div>
+          <div class="stat-lbl">IPOs studied</div>
+          <div class="stat-sub">248 big + 482 small companies</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">~₹10</div>
+          <div class="stat-lbl">Typical miss on ₹100</div>
+          <div class="stat-sub">Across 250 tested IPOs</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">~76% (8 in 10)</div>
+          <div class="stat-lbl">Gain vs. loss right</div>
+          <div class="stat-sub">Right side of ₹0 profit</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">13 of 15</div>
+          <div class="stat-lbl">Last 15 recent IPOs</div>
+          <div class="stat-sub">Hit or landed close</div>
+        </div>
+      </div>
+      <div class="honest">
+        <strong>Straight talk:</strong> No tool can guarantee IPO profits. Small-company (SME) IPOs can swing wildly and are harder to sell after listing. Always treat Chanakya as a smart second opinion — <strong>not investment advice</strong>.
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span> How to use IPO Chanakya.AI in 30 seconds</h2>
+      <div class="routine">
+        <div class="r-item"><strong>1. Check Today’s IPOs</strong>See open issues sorted by closing soonest. Tap any row to read what the company does &amp; red flags.</div>
+        <div class="r-item"><strong>2. Compare your odds</strong>Open Allotment Odds to check Retail vs. HNI chances and the minimum ₹ needed for each.</div>
+        <div class="r-item"><strong>3. Plan family money</strong>Enter your budget &amp; number of family PANs (1–5) to see where your money works hardest.</div>
+        <div class="r-item"><strong>4. Apply before 5 PM</strong>Re-check after 3:30 PM on closing day and set a 4:30 PM UPI mandate reminder.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Built by <strong>Bolia AI ventures</strong> · Updated 2026-12-29 04:20 IST ·
+    <a href="./">Live Dashboard</a> ·
+    <a href="./#sec-1">Deep Technical Notes</a>
+  </footer>
+</div>
+<script>
+(function() {
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  function apply(t) {
+    root.setAttribute("data-theme", t);
+    if (btn) btn.textContent = t === "light" ? "Dark" : "Light";
+    var m = document.getElementById("metaThemeColor");
+    if (m) m.setAttribute("content", t === "light" ? "#F6F5F1" : "#050506");
+    localStorage.setItem("ipo_dash_theme", t);
+  }
+  apply(localStorage.getItem("ipo_dash_theme") || "dark");
+  if (btn) btn.addEventListener("click", function() { apply(root.getAttribute("data-theme") === "light" ? "dark" : "light"); });
+})();
+</script>
+</body>
+</html>

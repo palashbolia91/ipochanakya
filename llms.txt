@@ -3,7 +3,8 @@
 > Quantitative Indian Mainboard and SME IPO listing-price forecasts, SEBI category-wise allotment odds, Multi-PAN INR Capital Optimizer, anchor-book analytics, and RHP governance red-flag scans by Bolia AI ventures. **Strictly excludes Grey Market Premium (GMP), Kostak, and Subject-to-Sauda.**
 
 - Live Dashboard: https://palashbolia91.github.io/ipochanakya/
-- Latest Snapshot: 2026-12-29 04:15 IST (target date: 2026-12-29)
+- Simple 1-Page Guide (Chanakya 101): https://palashbolia91.github.io/ipochanakya/101.html
+- Latest Snapshot: 2026-12-29 04:20 IST (target date: 2026-12-29)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
