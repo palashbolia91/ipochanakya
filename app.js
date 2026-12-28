@@ -2194,10 +2194,10 @@ function renderAblation() {
   const tbody = document.getElementById("ablationBody");
   if (!rows.length || !wrap || !tbody) return;
   wrap.classList.remove("hidden");
-  const stCls = s => s === "Promoted" ? "sig-apply" : (s === "Previous" ? "sig-selective" : "bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]");
+  const stCls = s => (s === "Live" || s === "Promoted") ? "sig-apply" : (s === "Holdout" ? "nogmp-pill" : ((s === "Baseline" || s === "Previous") ? "sig-selective" : "bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]"));
   const sgn = (v, d=4) => `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(d)}`;
   tbody.innerHTML = rows.map(r => `
-    <tr class="hover:bg-[var(--content)] ${r.status === "Promoted" ? "font-semibold" : ""}">
+    <tr class="hover:bg-[var(--content)] ${(r.status === "Live" || r.status === "Promoted") ? "font-semibold" : ""}">
       <td class="py-2 px-3"><div>${esc(r.name)}</div><div class="text-[10px] font-normal text-[var(--muted-foreground)]">${esc(r.note)}</div></td>
       <td class="py-2 px-2.5 text-right tabular">${sgn(r.r2, 4)}</td>
       <td class="py-2 px-2.5 text-right tabular">${sgn(r.spearman, 4)}</td>
@@ -2206,7 +2206,7 @@ function renderAblation() {
       <td class="py-2 px-2.5 text-right tabular">${r.dir_acc.toFixed(1)}%</td>
       <td class="py-2 px-2.5 text-right tabular whitespace-nowrap">${r.apply_prec.toFixed(1)}% <span class="text-[10px] font-normal text-[var(--muted-foreground)]">(n=${r.apply_n})</span></td>
       <td class="py-2 px-2.5 text-right tabular">${sgn(r.composite, 4)}</td>
-      <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${stCls(r.status)}">${esc(r.status.toUpperCase())}</span></td>
+      <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ${stCls(r.status)}">${esc(r.status.toUpperCase())}</span></td>
     </tr>
   `).join("");
 }
