@@ -4,7 +4,7 @@
 
 - Live Dashboard: https://palashbolia91.github.io/ipochanakya/
 - Simple 1-Page Guide (Chanakya 101): https://palashbolia91.github.io/ipochanakya/101.html
-- Latest Snapshot: 2026-12-29 04:20 IST (target date: 2026-12-29)
+- Latest Snapshot: 2026-12-29 04:30 IST (target date: 2026-12-29)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 

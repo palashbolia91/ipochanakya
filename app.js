@@ -1925,6 +1925,93 @@ let currentTrackSub = "last15";
 let fullDataLoaded = !window.__DATA_URL;
 let fullDataPromise = null;
 const dirtyPanels = { allot: true, last15: true, track: true, research: true };
+function renderHealthBanner() {
+  const el = document.getElementById("healthBanner");
+  const mh = DATA.model_health;
+  if (!el || !mh || !mh.status || mh.status === "UNKNOWN") return;
+  const st = String(mh.status).toUpperCase();
+  const pillCls = st === "HEALTHY" ? "sig-apply" : (st === "WATCH" ? "sig-selective" : "sig-avoid");
+  const r30 = mh.rolling_30d || {};
+  const b6 = mh.baseline_6m || {};
+  el.classList.remove("hidden");
+  el.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold ${pillCls}">${esc(st.replace("_", " "))}</span>
+      <span class="font-semibold">30d error ${r30.mape_pct ?? "—"}% <span class="font-normal text-[var(--muted-foreground)]">(vs ${b6.mape_pct ?? "—"}% 6m · ±10%: ${r30.within_10pct ?? "—"}%)</span></span>
+    </div>
+    <span class="text-[11px] text-[var(--muted-foreground)]">Next auto-retrain: <strong class="text-[var(--foreground)]">${esc(mh.next_auto_retrain_ist || "Sun 20:00 IST")}</strong></span>
+  </div>`;
+}
+function renderCalibrationAndReality() {
+  const cEl = document.getElementById("calibBody");
+  const cBadge = document.getElementById("calibBadge");
+  const mh = DATA.model_health;
+  if (cEl && mh && mh.calibration && Array.isArray(mh.calibration.bins)) {
+    const cal = mh.calibration;
+    if (cBadge) cBadge.textContent = `Brier ${cal.brier_score.toFixed(3)} · gap ${ (cal.ece * 100).toFixed(1) }%`;
+    cEl.innerHTML = `<p class="text-[var(--muted-foreground)]">Checks whether an IPO given an <strong>80% chance</strong> of opening in profit actually opened positive ~80% of the time across real unseen listings.</p>
+      <div class="space-y-2.5">${cal.bins.map(b => {
+        const p = b.pred_pct ?? 0, a = b.actual_pct ?? 0;
+        return `<div class="space-y-1">
+          <div class="flex justify-between gap-2 tabular text-[11px]">
+            <span class="font-semibold">${esc(b.label)} <span class="font-normal text-[var(--muted-foreground)]">(n=${b.count})</span></span>
+            <span>Pred <strong>${b.pred_pct !== null ? p.toFixed(1) + "%" : "—"}</strong> · Actual <strong style="color:var(--success)">${b.actual_pct !== null ? a.toFixed(1) + "%" : "—"}</strong></span>
+          </div>
+          <div class="relative h-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+            <div class="absolute inset-y-0 left-0 opacity-45" style="width:${p}%;background:var(--primary)"></div>
+            <div class="absolute inset-y-0 left-0 opacity-85" style="width:${a}%;background:var(--success)"></div>
+          </div>
+        </div>`;
+      }).join("")}</div>
+      <div class="flex flex-wrap gap-4 text-[11px] text-[var(--muted-foreground)] pt-1">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2 rounded inline-block" style="background:var(--primary);opacity:.55"></span>Avg predicted chance</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2 rounded inline-block" style="background:var(--success)"></span>Actual % positive</span>
+      </div>`;
+  }
+  const rEl = document.getElementById("realityBody");
+  const pr = DATA.portfolio_reality;
+  if (rEl && pr && pr.capital_constrained_simulations) {
+    const labels = [
+      ["15k_mainboard_1pan", "₹15K · Mainboard Retail (1 PAN)"],
+      ["50k_mainboard_1pan", "₹50K · Mainboard Retail (1 PAN)"],
+      ["1l_mainboard_1pan", "₹1L · Mainboard Retail (1 PAN)"],
+      ["5l_mb_sme_1pan", "₹5L · MB + SME Retail (1 PAN)"],
+      ["10.5l_mainboard_bhni_1pan", "₹10.5L · Mainboard bHNI (1 PAN)"],
+      ["25l_mainboard_bhni_1pan", "₹25L · Mainboard bHNI (1 PAN)"],
+      ["5l_mb_sme_1pan_2pct_sme_slippage", "₹5L · MB + SME (2% SME slippage)"],
+    ];
+    const cond = (pr.conditional_100pct_allot || {}).all_avg_gain_pct;
+    const rowsHtml = labels.filter(([k]) => pr.capital_constrained_simulations[k]).map(([k, lbl]) => {
+      const s = pr.capital_constrained_simulations[k];
+      const lossCls = Number(s.mc_prob_loss_pct) >= 20 ? "color:var(--error)" : "color:var(--success)";
+      return `<tr class="hover:bg-[var(--content)]">
+        <td class="py-2 px-3 font-medium">${esc(lbl)}</td>
+        <td class="py-2 px-2.5 text-right tabular font-semibold">${fmtSigned(s.mc_median_return_pct, 1)}</td>
+        <td class="py-2 px-2.5 text-right tabular text-[var(--muted-foreground)] whitespace-nowrap">${fmtSigned(s.mc_p10_return_pct, 1)} to ${fmtSigned(s.mc_p90_return_pct, 1)}</td>
+        <td class="py-2 px-2.5 text-right tabular">${Number(s.mc_avg_allotments).toFixed(1)}</td>
+        <td class="py-2 px-2.5 text-right tabular">${Number(s.mc_avg_capital_utilization_pct).toFixed(1)}%</td>
+        <td class="py-2 px-3 text-right tabular font-semibold" style="${lossCls}">${Number(s.mc_prob_loss_pct).toFixed(1)}%</td>
+      </tr>`;
+    }).join("");
+    rEl.innerHTML = `<p class="text-[var(--muted-foreground)]">If you got 100% allotment on every APPLY call, avg gain was <strong>+${cond ?? "—"}%</strong>. In reality, crowds mean you only win some lotteries — this table simulates <strong>2,000 real cash-constrained timelines</strong> (${esc(pr.period || "")}, real ASBA lockup, STT/DP charges, zero pre-funding).</p>
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-xs text-left">
+          <thead class="border-b border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--content)]">
+            <tr>
+              <th class="py-2 px-3 font-semibold">Portfolio Tier</th>
+              <th class="py-2 px-2.5 font-semibold text-right">Median 6m</th>
+              <th class="py-2 px-2.5 font-semibold text-right">P10–P90 Range</th>
+              <th class="py-2 px-2.5 font-semibold text-right">Avg Wins</th>
+              <th class="py-2 px-2.5 font-semibold text-right">Cash Used</th>
+              <th class="py-2 px-3 font-semibold text-right">Loss Risk</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">${rowsHtml}</tbody>
+        </table>
+      </div>
+      <p class="text-[11px] text-[var(--muted-foreground)]">Simple explanation: <a href="./101.html" class="font-semibold text-[var(--link)] hover:underline">Chanakya 101 →</a> · Idle unblocked bank cash interest excluded.</p>`;
+  }
+}
 function ensureFullData() {
   if (fullDataLoaded || !window.__DATA_URL) return Promise.resolve();
   if (fullDataPromise) return fullDataPromise;
@@ -1935,6 +2022,8 @@ function ensureFullData() {
       if (extra.trajectories) DATA.trajectories = extra.trajectories;
       if (extra.last_15) DATA.last_15 = extra.last_15;
       if (extra.anchor_perf) DATA.anchor_perf = extra.anchor_perf;
+      if (extra.model_health) DATA.model_health = extra.model_health;
+      if (extra.portfolio_reality) DATA.portfolio_reality = extra.portfolio_reality;
       if (extra.holdout_points && DATA.model) DATA.model.holdout_points = extra.holdout_points;
       fullDataLoaded = true;
       if (currentTab === "live" && currentLiveSub === "open") renderLive();
@@ -1948,10 +2037,12 @@ async function renderPanelIfNeeded(panel) {
     renderAllotment();
     dirtyPanels.allot = false;
   } else if (panel === "last15" && dirtyPanels.last15) {
+    renderHealthBanner();
     renderLast15();
     dirtyPanels.last15 = false;
   } else if (panel === "track" && dirtyPanels.track) {
     renderBacktest();
+    renderCalibrationAndReality();
     dirtyPanels.track = false;
   } else if (panel === "research" && dirtyPanels.research) {
     renderResearchHeader();
