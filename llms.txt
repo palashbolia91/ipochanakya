@@ -3,7 +3,7 @@
 > Quantitative Indian Mainboard and SME IPO listing-price forecasts, SEBI category-wise allotment odds, Multi-PAN INR Capital Optimizer, anchor-book analytics, and RHP governance red-flag scans by Bolia AI ventures. **Strictly excludes Grey Market Premium (GMP), Kostak, and Subject-to-Sauda.**
 
 - Live Dashboard: https://palashbolia91.github.io/ipochanakya/
-- Latest Snapshot: 2026-12-28 21:52 IST (target date: 2026-12-28)
+- Latest Snapshot: 2026-12-29 00:17 IST (target date: 2026-12-29)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
@@ -19,10 +19,10 @@
 - SME Walk-Forward: MAPE 10.63%, Dir Acc 74.3%, n=136 (note: NSE SME has a +90% listing-day price cap)
 
 ## Current Open IPO Snapshot
-- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 37.55x, Predicted Listing ₹95.83 (+18.3%), Listing Pop Odds 86.7%, Signal: **APPLY**
-- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 0.33x, Predicted Listing ₹115.06 (+8.6%), Listing Pop Odds 69.4%, Signal: **SELECTIVE**
-- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 2.71x, Predicted Listing ₹52.07 (-8.7%), Listing Pop Odds 19.9%, Signal: **AVOID**
-- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 1.56x, Predicted Listing ₹290.41 (+9.6%), Listing Pop Odds 72.0%, Signal: **SELECTIVE**
+- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 37.55x, Predicted Listing ₹95.90 (+18.4%), Listing Pop Odds 86.7%, Signal: **APPLY**
+- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 0.33x, Predicted Listing ₹115.19 (+8.7%), Listing Pop Odds 69.5%, Signal: **SELECTIVE**
+- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 2.71x, Predicted Listing ₹52.25 (-8.3%), Listing Pop Odds 19.9%, Signal: **AVOID**
+- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 1.56x, Predicted Listing ₹290.63 (+9.7%), Listing Pop Odds 72.0%, Signal: **SELECTIVE**
 
 ## Recent Track Record (Last 15 Listed)
 - HIT/CLOSE: 13 of 15 (HIT: 12, CLOSE: 1, MISS: 2)
