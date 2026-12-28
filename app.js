@@ -1557,7 +1557,7 @@ function renderLast15() {
   document.getElementById("last15FullBody").innerHTML = rows.map(r => `
     <tr class="hover:bg-[var(--content)] transition">
       <td class="py-2.5 px-3.5 whitespace-nowrap tabular text-[var(--muted-foreground)]">${esc(r.listing_date)}</td>
-      <td class="py-2.5 px-3 font-medium">${esc(r.company_name)} <span class="text-[var(--muted-foreground)] font-normal">· ${esc(r.category)}</span>${srcTag(r.source)}${saveSet.has(r.company_name) ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold nogmp-pill">GOOD SKIP</span>` : ""}</td>
+      <td class="py-2.5 px-3 font-medium">${esc(r.company_name)} <span class="text-[var(--muted-foreground)] font-normal">· ${esc(r.category)}</span>${srcTag(r.source)}${saveSet.has(r.company_name) ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold nogmp-pill whitespace-nowrap">GOOD SKIP</span>` : ""}</td>
       <td class="py-2.5 px-3"><span class="seal-flat ${sigClass(r.signal)}">${esc(r.signal)}</span></td>
       <td class="py-2.5 px-3 text-right tabular">${r.final_sub_total_x !== null ? fmtX(r.final_sub_total_x, 1) : "—"}</td>
       <td class="py-2.5 px-3 text-right tabular">₹${fmtNum(r.issue_price, 0)}</td>
