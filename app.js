@@ -1611,19 +1611,38 @@ function renderResearchHeader() {
   const met = isAll ? m.metrics : { r2: st.r2, spearman: (m.by_cat[currentFilter]?.spearman ?? m.metrics.spearman), lp_mape_pct: st.mape, within_5pct_lp: st.w5, within_10pct_lp: st.w10 };
   const btA = isAll ? (m.bt.APPLY || {}) : (st.by_sig.APPLY || {});
   const lblSuffix = isAll ? "" : ` · ${currentFilter}`;
-  document.getElementById("paperVersionBadge").textContent = `TWO-STAGE HURDLE · ACTIVE${lblSuffix}`;
+  const fmtBlend = fs => {
+    const s = String(fs || "hurdle_only");
+    const cal = s.includes("drw21") ? "Daily Recency-Weighted Piecewise (drw21)" : (s.includes("pw") ? "Piecewise Calibration (pw)" : "Uncalibrated");
+    if (s.includes("hurdle85_mono15")) return `85% Two-Stage Hurdle + 15% Mono-L1 + ${cal}`;
+    if (s.includes("hurdle75_mono25")) return `75% Two-Stage Hurdle + 25% Mono-L1 + ${cal}`;
+    if (s.includes("hurdle65_mono35")) return `65% Two-Stage Hurdle + 35% Mono-L1 + ${cal}`;
+    return `100% Two-Stage Hurdle + ${cal}`;
+  };
+  const blendText = fmtBlend(m.selected_feature_set);
+  const shortTag = String(m.selected_feature_set || "hurdle_only").replace(/^v\d+_/i, "").toUpperCase();
+  const verTag = String(m.version || "").replace(/^v\d+-/i, "prod-").toUpperCase();
+  document.getElementById("paperVersionBadge").textContent = `${verTag ? verTag + " · " : ""}${shortTag}${lblSuffix}`;
   document.getElementById("paperMetaLine").textContent =
-    `${span.total || m.trained_rows} Indian IPOs (${span.mainboard || "—"} Mainboard · ${span.sme || "—"} SME) · ${span.min_date || "2025-01-01"} to ${span.max_date || m.trained_through_date} · Last updated ${DATA.run_timestamp_ist}`;
+    `${span.total || m.trained_rows} Indian IPOs (${span.mainboard || "—"} Mainboard · ${span.sme || "—"} SME) · ${span.min_date || "2025-01-01"} to ${span.max_date || m.trained_through_date} · Active model: ${blendText} · Last updated ${DATA.run_timestamp_ist}`;
   const fmtR = v => `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(3)}`;
+  const nh = m.nested_holdout;
+  const nhHtml = (isAll && nh && nh.count)
+    ? ` <span class="nh-inline text-[var(--muted-foreground)]">| Untouched nested holdout (n=${nh.count}, ${esc(nh.min_date)} → ${esc(nh.max_date)}): <strong>R² ${fmtR(nh.r2)}</strong> · <strong>MAPE ${Number(nh.lp_mape_pct).toFixed(2)}%</strong> · <strong>±5%: ${Number(nh.within_5pct_lp).toFixed(1)}%</strong>.</span>`
+    : "";
   document.getElementById("paperAbstract").innerHTML =
-    `Walk-forward check across <strong>${st.count} unseen${lblSuffix} IPOs</strong> (no GMP): <strong>R² ${fmtR(met.r2)}</strong> · <strong>MAPE ${met.lp_mape_pct.toFixed(2)}%</strong> · <strong>±5%: ${met.within_5pct_lp.toFixed(1)}%</strong> · <strong>APPLY win rate ${btA.win_rate_pos_pct ?? "—"}%</strong>.`;
+    `Walk-forward check across <strong>${st.count} unseen${lblSuffix} IPOs</strong> (no GMP): <strong>R² ${fmtR(met.r2)}</strong> · <strong>MAPE ${met.lp_mape_pct.toFixed(2)}%</strong> · <strong>±5%: ${met.within_5pct_lp.toFixed(1)}%</strong> · <strong>APPLY win rate ${btA.win_rate_pos_pct ?? "—"}%</strong>.${nhHtml}`;
+  const blendEl = document.getElementById("currentBlendNote");
+  if (blendEl) {
+    blendEl.innerHTML = `<strong>Current active model (<code>${esc(verTag.toLowerCase() || "prod")}</code>):</strong> <code>${esc(blendText)}</code> — trained on <strong>${m.trained_rows}</strong> IPOs (consistent closing-day snapshots, no GMP) and validated via nested chronological holdout.`;
+  }
   document.getElementById("paperKpis").innerHTML = [
     ["Trained IPOs", isAll ? (span.total || m.trained_rows) : (currentFilter === "Mainboard" ? span.mainboard : span.sme), isAll ? `${span.mainboard} M · ${span.sme} S` : `${currentFilter} subset`],
     ["Walk-Forward", st.count, isAll ? "Unseen IPOs" : `${currentFilter} unseen`],
     ["R² / Spearman", `${Number(met.r2) >= 0 ? "+" : ""}${met.r2.toFixed(2)} / ${Number(met.spearman) >= 0 ? "+" : ""}${met.spearman.toFixed(2)}`, "Out-of-sample"],
     ["Price MAPE", `${met.lp_mape_pct.toFixed(2)}%`, `±5%: ${met.within_5pct_lp.toFixed(1)}% · ±10%: ${met.within_10pct_lp.toFixed(1)}%`],
     ["P(>0%) AUC", m.clf.auc_pos.toFixed(3), `P(≥10%): ${m.clf.auc_ge_10.toFixed(3)}`],
-    ["APPLY Avg", btA.avg_actual_gain_pct !== undefined ? fmtSigned(btA.avg_actual_gain_pct, 1) : "—", `${btA.win_rate_pos_pct ?? "—"}% positive`],
+    ["APPLY Avg", btA.avg_actual_gain_pct !== undefined ? fmtSigned(btA.avg_actual_gain_pct, 1) : "—", `${btA.win_rate_pos_pct ?? "—"}% pos · allotted`],
   ].map(([k, v, sub]) => `<div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3"><div class="text-xs text-[var(--muted-foreground)]">${k}</div><div class="text-base font-bold tabular mt-0.5">${v}</div><div class="text-xs text-[var(--muted-foreground)]">${sub}</div></div>`).join("");
   const ledgerBadge = document.getElementById("ledgerSubBadge");
   if (ledgerBadge) ledgerBadge.textContent = `(${st.count})`;
@@ -1935,6 +1954,7 @@ async function renderPanelIfNeeded(panel) {
     renderBacktest();
     dirtyPanels.track = false;
   } else if (panel === "research" && dirtyPanels.research) {
+    renderResearchHeader();
     renderAnchorPerf();
     renderAblation();
     renderDrivers();
