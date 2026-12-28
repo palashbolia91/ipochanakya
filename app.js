@@ -561,7 +561,7 @@ function renderLive() {
     const watched = isWatched(r);
     const gainClr = Number(r.pred_listing_gain_pct) >= 10 ? "var(--success)" : (Number(r.pred_listing_gain_pct) >= 0 ? "var(--foreground)" : "var(--error)");
     const prob = Number(r.prob_positive_pct || 0);
-    const w5p = Number(r.emp_within_5pct ?? 36);
+    const w5p = (r.emp_within_5pct !== null && r.emp_within_5pct !== undefined) ? `${r.emp_within_5pct}%` : "—";
     const mm = getMinRetailMeta(r);
     const bestLabel = r.best_allot_cat || "Retail";
     return `
@@ -591,7 +591,7 @@ function renderLive() {
             ${aiInsightBadge(true)}
             <span class="font-extrabold text-sm" style="color:${gainClr}">${fmtSigned(r.pred_listing_gain_pct, 1)}</span>
           </div>
-          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5" title="Listing Pop Odds = probability of listing above issue price">₹${fmtNum(r.pred_listing_price, 1)} · <strong>${fmtNum(prob, 0)}%</strong> Pop Odds · ±5%: ${w5p}%</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5" title="Listing Pop Odds = probability of listing above issue price">₹${fmtNum(r.pred_listing_price, 1)} · <strong>${fmtNum(prob, 0)}%</strong> Pop Odds · ±5%: ${w5p}</div>
         </td>
         <td class="py-2 px-3 text-right tabular whitespace-nowrap">
           <div class="font-semibold text-[var(--foreground)]">${esc(bestLabel)}</div>
@@ -825,7 +825,7 @@ function openDrawer(r) {
         <div>
           <div class="text-[10px] text-[var(--muted-foreground)]">±5% Band</div>
           <div class="text-xs sm:text-sm font-bold tabular mt-1">${esc(r.range_pm5_price || "—")}</div>
-          <div class="text-[10px] text-[var(--muted-foreground)] tabular">P(±5%): ${r.emp_within_5pct ?? 36}%</div>
+          <div class="text-[10px] text-[var(--muted-foreground)] tabular">P(±5%): ${(r.emp_within_5pct !== null && r.emp_within_5pct !== undefined) ? `${r.emp_within_5pct}%` : "—"}</div>
         </div>
         <div>
           <div class="text-[10px] text-[var(--muted-foreground)]">Listing Pop Odds</div>
@@ -1514,7 +1514,7 @@ function renderLast15() {
     ["Listing Price Error %", `${avgApe.toFixed(2)}%`, "Mean |(Pred−Act)/Act|", "var(--link)"],
     ["Within ±5% / ±10%", `${w5} / ${w10}`, `Out of ${rows.length} recent`, "var(--primary)"],
     ["Hit or Close", `${hits} / ${rows.length}`, `${(hits/rows.length*100).toFixed(0)}% accuracy`, "var(--success)"],
-    ["APPLY Avg Actual", applyAvg !== null ? fmtSigned(applyAvg, 1) : "—", `${applyRows.length} allotted APPLY calls`, "var(--success)"],
+    ["APPLY Avg Actual", applyAvg !== null ? fmtSigned(applyAvg, 1) : "—", `${applyRows.length} allotted IPOs (not allot-adj.)`, "var(--success)"],
   ].map(([k, v, sub, clr]) => `
     <div class="card-surface rounded-2xl p-4 relative overflow-hidden">
       <div class="absolute top-0 left-0 right-0 h-0.5" style="background:${clr}; opacity:0.7"></div>
