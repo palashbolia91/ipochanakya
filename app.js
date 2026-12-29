@@ -19,6 +19,8 @@ const fmtCr = (v, d = 0) => (v === null || v === undefined || v === "" || Number
 const fmtX = (v, d = 2) => (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) ? "—" : Number(v).toFixed(d) + "×";
 const sigClass = s => s === "APPLY" ? "sig-apply" : (s === "SELECTIVE" ? "sig-selective" : "sig-avoid");
 const sigColor = s => s === "APPLY" ? "var(--success)" : (s === "SELECTIVE" ? "var(--warning)" : "var(--error)");
+const borderlineTag = r => (r && r.signal === "APPLY" && Number(r.pred_listing_gain_pct) >= 10 && Number(r.pred_listing_gain_pct) < 11.5)
+? `<span class="borderline-pill" title="Within 1.5 pp of the +10.0% APPLY cutoff — check QIB &amp; fundamentals closely">Borderline</span>` : "";
 const sigOrder = s => s === "APPLY" ? 0 : (s === "SELECTIVE" ? 1 : 2);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const closingBadgeHtml = (r, showDateWhenToday = false) => {
@@ -591,7 +593,7 @@ ${closingBadgeHtml(r)}
 ${aiInsightBadge(true)}
 <span class="font-extrabold text-sm" style="color:${gainClr}">${fmtSigned(r.pred_listing_gain_pct, 1)}</span>
 </div>
-<div class="text-[11px] text-[var(--muted-foreground)] mt-0.5" title="Listing Pop Odds = probability of listing above issue price">₹${fmtNum(r.pred_listing_price, 1)} · <strong>${fmtNum(prob, 0)}%</strong> Pop Odds · ±5%: ${w5p}</div>
+<div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 flex items-center justify-end gap-1 flex-wrap" title="Listing Pop Odds = probability of listing above issue price">${borderlineTag(r)}<span>₹${fmtNum(r.pred_listing_price, 1)} · <strong>${fmtNum(prob, 0)}%</strong> Pop · ±5%: ${w5p}</span></div>
 </td>
 <td class="py-2 px-3 text-right tabular whitespace-nowrap">
 <div class="font-semibold text-[var(--foreground)]">${esc(bestLabel)}</div>
@@ -624,7 +626,7 @@ return `
 <span>${esc(r.category)}</span>·${closingBadgeHtml(r)}
 </div>
 </div>
-<span class="seal-tilt shrink-0 ${sigClass(r.signal)}">${esc(r.signal)}</span>
+<div class="flex flex-col items-end gap-1 shrink-0"><span class="seal-tilt shrink-0 ${sigClass(r.signal)}">${esc(r.signal)}</span>${borderlineTag(r)}</div>
 </div>
 <div class="grid grid-cols-3 gap-2 text-center bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
 <div><div class="text-[10px] text-[var(--muted-foreground)]">Issue ₹</div><div class="font-bold tabular text-xs sm:text-sm">₹${fmtNum(r.issue_price, 0)}</div></div>
@@ -797,10 +799,12 @@ document.getElementById("drawerContent").innerHTML = `
 <div class="min-w-0">
 <div class="flex flex-wrap items-center gap-1.5">
 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${sigClass(r.signal)}">${esc(r.signal)}</span>
+${borderlineTag(r)}
 <span class="text-xs text-[var(--muted-foreground)]">${esc(r.category)} · ${r.model_used === "day2_fallback" ? "Day-2 model" : "Closing-day model"}</span>
 </div>
 <h3 class="text-lg font-bold mt-1.5 leading-tight break-words">${esc(r.company_name)}</h3>
-<div class="text-xs text-[var(--muted-foreground)] mt-1.5 tabular drawer-meta-row">${closingBadgeHtml(r, true)}<span>Size ${fmtCr(r.issue_size_cr, 1)}</span><span>Bid upd. ${esc(r.latest_bid_time || "—")}</span></div>
+<div class="text-xs text-[var(--muted-foreground)] mt-1.5 tabular drawer-meta-row">${closingBadgeHtml(r, true)}<span>Size ${fmtCr(r.issue_size_cr, 1)}</span><span>Bid upd. ${esc(r.latest_bid_time || "—")}</span><span class="src-tag src-fact" title="Exchange / RHP verified facts">FACT</span></div>
+${(r.allotment_date || r.listing_date || r.registrar_name) ? `<div class="text-[11px] text-[var(--muted-foreground)] mt-1 tabular drawer-dates-row">${r.allotment_date ? `<span>Allot: <strong class="text-[var(--foreground)]">${esc(r.allotment_date)}</strong></span>` : ""}${r.refund_date ? `<span>Unblock: <strong class="text-[var(--foreground)]">${esc(r.refund_date)}</strong></span>` : ""}${r.listing_date ? `<span>Lists: <strong class="text-[var(--foreground)]">${esc(r.listing_date)}</strong></span>` : ""}${r.registrar_name ? `<span>Reg: <strong class="text-[var(--foreground)]">${esc(r.registrar_name)}</strong></span>` : ""}</div>` : ""}
 ${r.company_about ? `<p class="text-[11.5px] leading-relaxed text-[var(--muted-foreground)] mt-2 pt-2 border-t border-[var(--border)]"><strong class="text-[var(--foreground)]">What they do:</strong> ${esc(r.company_about)}</p>` : ""}
 </div>
 <div class="flex items-center gap-1.5 shrink-0">
@@ -822,17 +826,17 @@ ${stalePill}
 </div>
 <div class="drawer-kpis bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5">
 <div>
-<div class="text-[10px] text-[var(--muted-foreground)]">Pred. Listing</div>
+<div class="text-[10px] text-[var(--muted-foreground)]">Pred. Listing <span class="src-tag src-est">EST</span></div>
 <div class="text-sm sm:text-base font-bold tabular mt-0.5" style="color:${gainClr}">₹${fmtNum(r.pred_listing_price, 2)}</div>
 <div class="text-[10px] font-semibold tabular" style="color:${gainClr}">${fmtSigned(r.pred_listing_gain_pct, 2)}</div>
 </div>
 <div>
-<div class="text-[10px] text-[var(--muted-foreground)]">±5% Band</div>
+<div class="text-[10px] text-[var(--muted-foreground)]">±5% Band <span class="src-tag src-est">EST</span></div>
 <div class="text-[11px] sm:text-sm font-bold tabular mt-1">${esc(r.range_pm5_price || "—")}</div>
 <div class="text-[10px] text-[var(--muted-foreground)] tabular">P(±5%): ${(r.emp_within_5pct !== null && r.emp_within_5pct !== undefined) ? `${r.emp_within_5pct}%` : "—"}</div>
 </div>
 <div>
-<div class="text-[10px] text-[var(--muted-foreground)]">Pop Odds</div>
+<div class="text-[10px] text-[var(--muted-foreground)]">Pop Odds <span class="src-tag src-est">EST</span></div>
 <div class="text-sm sm:text-base font-bold tabular mt-0.5">${fmtNum(r.prob_positive_pct, 0)}%</div>
 <div class="text-[10px] text-[var(--muted-foreground)] tabular">Sub ${fmtX(r.live_sub_total_x, 2)}</div>
 </div>
@@ -868,7 +872,7 @@ ${ins?.verdict_rationale ? `<p class="text-[11px] text-[var(--muted-foreground)]
 <!-- Collapsible Allotment Odds -->
 <details open class="bg-[var(--content)] border border-[var(--border)] rounded-xl overflow-hidden">
 <summary class="px-3.5 py-2.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] cursor-pointer select-none">
-<span>Category-Wise Allotment Odds · Best: ${esc(r.best_allot_cat || "—")}</span>
+<span>Category-Wise Allotment Odds <span class="src-tag src-calc">CALC</span> · Best: ${esc(r.best_allot_cat || "—")}</span>
 <span class="text-[var(--link)] text-[11px] normal-case font-semibold">▾</span>
 </summary>
 <div class="p-3 pt-1 space-y-2 border-t border-[var(--border)]">
@@ -906,11 +910,12 @@ ${odds.map(o => `
 </summary>
 <div id="drawerRhpSection" class="p-3 pt-2 border-t border-[var(--border)] space-y-2 text-xs"></div>
 </details>
-<div class="grid grid-cols-1 ${r.rhp_url ? "sm:grid-cols-2" : ""} gap-2.5">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
 <button id="drawerShareBtn" type="button" class="share-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
 Share Summary (WhatsApp / X)
 </button>
-${r.rhp_url ? `<a href="${esc(r.rhp_url)}" target="_blank" rel="noopener noreferrer" title="${isZip ? "Downloads a ZIP archive from NSE/SEBI" : "Opens official SEBI RHP filing"}" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Official SEBI RHP${isZip ? " (ZIP)" : ""} ↗</a>` : ""}
+${r.allotment_url ? `<a href="${esc(r.allotment_url)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] transition">Check Allotment ↗</a>` : ""}
+${r.rhp_url ? `<a href="${esc(r.rhp_url)}" target="_blank" rel="noopener noreferrer" title="${isZip ? "Downloads a ZIP archive from NSE/SEBI" : "Opens official SEBI RHP filing"}" class="drawer-rhp-full w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Official SEBI RHP${isZip ? " (ZIP)" : ""} ↗</a>` : ""}
 </div>
 `;
 document.getElementById("detailDrawer").classList.remove("hidden");
@@ -1170,6 +1175,8 @@ sumEl.innerHTML = [
 `).join("");
 if (!picks.length) {
 if (basketEl) basketEl.innerHTML = "";
+const asbaEl = document.getElementById("optAsbaTimeline");
+if (asbaEl) { asbaEl.classList.add("hidden"); asbaEl.innerHTML = ""; }
 const msg = !liveRows.length && !useSandbox
 ? `No live IPOs open right now. Click <strong>"Try Sandbox: Recent Batch"</strong> above to test Multi-PAN EV math on the latest closed IPOs.`
 : (posOnly ? "No positive-EV IPOs fit this per-PAN budget. Try lowering PAN count, increasing budget, or unchecking 'Only positive-EV plays'." : "No IPO categories fit inside this per-PAN budget (min ~₹15,000 for Mainboard Retail).");
@@ -1208,6 +1215,7 @@ e.stopPropagation();
 downloadMandateIcs(picks[Number(btn.dataset.remind)].r);
 }));
 }
+renderAsbaTimeline(picks, useSandbox);
 const riskBadge = p => p >= 80 ? ["Safe", "sig-apply"] : (p >= 30 ? ["Balanced", "sig-selective"] : ["Lottery", "sig-avoid"]);
 resEl.innerHTML = `
 <table class="w-full text-xs text-left">
@@ -1920,6 +1928,192 @@ let currentTrackSub = "last15";
 let fullDataLoaded = !window.__DATA_URL;
 let fullDataPromise = null;
 const dirtyPanels = { allot: true, last15: true, track: true, research: true };
+function renderAsbaTimeline(picks, isSandbox) {
+const el = document.getElementById("optAsbaTimeline");
+if (!el) return;
+if (!picks.length || isSandbox) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+const parseD = s => s && /^\d{4}-\d{2}-\d{2}/.test(String(s)) ? new Date(String(s).slice(0, 10) + "T00:00:00").getTime() : null;
+const DAY = 86400000;
+const spans = picks.map(p => {
+const r = p.r;
+const t0 = parseD(r.open_date) || parseD(r.close_date) || Date.now();
+const tClose = parseD(r.close_date) || (t0 + 2 * DAY);
+const tEnd = parseD(r.refund_date) || parseD(r.listing_date) || (tClose + 4 * DAY);
+return { name: r.company_name, cat: p.cat, cost: p.totalCost, t0, tClose, tEnd: Math.max(tEnd, tClose + DAY), allotDt: r.allotment_date || "", listDt: r.listing_date || "", refundDt: r.refund_date || "" };
+});
+const minT = Math.min(...spans.map(s => s.t0));
+const maxT = Math.max(...spans.map(s => s.tEnd));
+const totalSpan = Math.max(maxT - minT, DAY);
+let peak = 0;
+for (let t = minT; t <= maxT; t += DAY) {
+const lock = spans.reduce((acc, s) => acc + ((t >= s.t0 && t <= s.tEnd) ? s.cost : 0), 0);
+if (lock > peak) peak = lock;
+}
+const fmtShort = ms => {
+const d = new Date(ms);
+return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+};
+el.classList.remove("hidden");
+el.innerHTML = `
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="font-bold text-xs flex items-center gap-1.5">ASBA Cash-Block Timeline <span class="src-tag src-calc">CALC</span></div>
+<span class="text-[11px] text-[var(--muted-foreground)] tabular">Peak locked: <strong class="text-[var(--foreground)]">${fmtINR(peak)}</strong> · Window: ${fmtShort(minT)} → ${fmtShort(maxT)}</span>
+</div>
+<div class="space-y-2">${spans.map(s => {
+const l = ((s.t0 - minT) / totalSpan * 100).toFixed(1);
+const w = Math.max(((s.tEnd - s.t0) / totalSpan * 100), 6).toFixed(1);
+return `<div class="space-y-0.5">
+<div class="flex justify-between gap-2 text-[11px] tabular">
+<span class="truncate font-semibold">${esc(s.name)} <span class="font-normal text-[var(--muted-foreground)]">(${esc(s.cat)})</span></span>
+<span class="shrink-0 text-[var(--muted-foreground)]">${fmtINR(s.cost)} · unblock ~${s.refundDt ? esc(s.refundDt.slice(5)) : fmtShort(s.tEnd)}</span>
+</div>
+<div class="asba-track">
+<div class="asba-bar" style="left:${l}%;width:${w}%;background:linear-gradient(90deg,var(--primary),var(--success));opacity:0.85;"></div>
+</div>
+</div>`;
+}).join("")}</div>
+<div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[var(--muted-foreground)]">
+<span>Estimated block ends on refund/unblock date (or close + 4d when exchange date pending).</span>
+<a href="./calendar.ics" class="text-[var(--link)] font-semibold hover:underline">Subscribe Calendar (.ics) ↗</a>
+</div>
+`;
+}
+function renderPipeline() {
+const det = document.getElementById("pipelineDetails");
+const el = document.getElementById("pipelineBody");
+const pill = document.getElementById("pipelineCountPill");
+if (!el) return;
+const pl = DATA.pipeline_status || {};
+const pend = pl.allotment_pending || [];
+const upc = pl.upcoming || [];
+if (pill) pill.textContent = `${pend.length} allotment pending · ${upc.length} upcoming`;
+if (det && (DATA.live || []).length === 0 && (pend.length || upc.length)) det.open = true;
+if (!pend.length && !upc.length) {
+el.innerHTML = `<div class="text-[var(--muted-foreground)]">No closed IPOs awaiting allotment or upcoming issues listed in the latest snapshot.</div>`;
+return;
+}
+const renderRows = (list, label) => !list.length ? "" : `
+<div class="space-y-1.5">
+<div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">${label}</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${list.map(p => `
+<div class="rounded-xl p-2.5 bg-[var(--background)] border border-[var(--border)] flex items-center justify-between gap-2">
+<div class="min-w-0">
+<div class="font-semibold truncate">${esc(p.company_name)}</div>
+<div class="text-[10.5px] text-[var(--muted-foreground)] tabular">${esc(p.category)} · Closed ${esc(p.close_date || "—")}${p.final_sub_x ? ` · ${fmtX(p.final_sub_x, 1)}` : ""}</div>
+</div>
+<a href="${esc(p.allotment_url || "https://www.bseindia.com/investors/appli_check.aspx")}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[10.5px] font-semibold text-[var(--link)] whitespace-nowrap">Allotment ↗</a>
+</div>`).join("")}</div>
+</div>`;
+el.innerHTML = renderRows(pend, "Closed · Allotment Pending") + renderRows(upc, "Upcoming Issues");
+}
+function renderRegistrarHub() {
+const el = document.getElementById("registrarHubBody");
+if (!el) return;
+const regs = [
+["KFinTech", "https://kosmic.kfintech.com/ipostatus/"],
+["MUFG Intime (Link Intime)", "https://in.mpms.mufg.com/Initial_Offer/public-issues.html"],
+["Bigshare Services", "https://ipo.bigshareonline.com/ipo_status.html"],
+["Cameo Corporate", "https://ipo.cameoindia.com/"],
+["Skyline Financial", "https://www.skylinerta.com/ipo.php"],
+["Maashitla Securities", "https://maashitla.com/allotment-status/public-issues"],
+["Purva Sharegistry", "https://www.purvashare.com/investor-service/ipo-query"],
+["Integrated Registry", "https://www.integratedregistry.in/RegistrarsToSTA.aspx?OD=1"],
+["BSE Allotment Check", "https://www.bseindia.com/investors/appli_check.aspx"],
+["NSE Bid Verify", "https://www.nseindia.com/invest/check-trades-bids-verify-ipo-bids"],
+];
+const PAN_KEY = "chanakya_local_pans_v1";
+let pans = [];
+try { pans = JSON.parse(localStorage.getItem(PAN_KEY) || "[]"); } catch (e) { pans = []; }
+const renderPans = () => pans.length ? pans.map((p, i) => `
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[11px] tabular">
+<span class="font-semibold">${esc(p.label)}:</span><span>${esc(p.pan)}</span>
+<button type="button" data-cpan="${i}" class="text-[var(--link)] font-bold cursor-pointer">Copy</button>
+<button type="button" data-dpan="${i}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer" aria-label="Remove">×</button>
+</div>`).join("") : `<span class="text-[11px] text-[var(--muted-foreground)]">No PANs saved yet.</span>`;
+el.innerHTML = `
+<div class="reg-grid">${regs.map(([nm, u]) => `
+<a href="${u}" target="_blank" rel="noopener noreferrer" class="rounded-xl px-3 py-2 bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold text-[11px] flex items-center justify-between gap-1 transition">
+<span class="truncate">${esc(nm)}</span><span class="text-[var(--link)] shrink-0">↗</span>
+</a>`).join("")}</div>
+<div class="pt-3 border-t border-[var(--border)] space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="font-bold text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Quick-Copy Family PANs</span>
+<span class="src-tag src-fact">LOCAL ONLY · NEVER SENT</span>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<input id="panLabelIn" type="text" maxlength="16" placeholder="Label (e.g. Mom)" class="pan-lbl-in bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-[11px] focus:outline-none focus:border-[var(--primary)]" />
+<input id="panValIn" type="text" maxlength="10" placeholder="ABCDE1234F" class="w-36 uppercase bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-[11px] tabular focus:outline-none focus:border-[var(--primary)]" />
+<button id="panAddBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-[11px] cursor-pointer">Save locally</button>
+</div>
+<div id="panChips" class="flex flex-wrap gap-1.5">${renderPans()}</div>
+</div>
+`;
+const bindPanChips = () => {
+const box = document.getElementById("panChips");
+if (!box) return;
+box.innerHTML = renderPans();
+box.querySelectorAll("[data-cpan]").forEach(b => b.addEventListener("click", () => {
+const val = pans[Number(b.dataset.cpan)]?.pan || "";
+if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => copyTextFallback(val));
+else copyTextFallback(val);
+showToast("PAN copied");
+}));
+box.querySelectorAll("[data-dpan]").forEach(b => b.addEventListener("click", () => {
+pans.splice(Number(b.dataset.dpan), 1);
+try { localStorage.setItem(PAN_KEY, JSON.stringify(pans)); } catch (e) {}
+bindPanChips();
+}));
+};
+bindPanChips();
+document.getElementById("panAddBtn")?.addEventListener("click", () => {
+const lbl = (document.getElementById("panLabelIn")?.value || "").trim() || "PAN";
+const pan = (document.getElementById("panValIn")?.value || "").trim().toUpperCase();
+if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) { showToast("Enter valid 10-char PAN (e.g. ABCDE1234F)"); return; }
+pans.push({ label: lbl, pan });
+try { localStorage.setItem(PAN_KEY, JSON.stringify(pans.slice(-6))); } catch (e) {}
+document.getElementById("panValIn").value = "";
+bindPanChips();
+showToast("Saved strictly in this browser");
+});
+}
+function renderYearlyStats() {
+const el = document.getElementById("yearlyStatsBody");
+const ys = DATA.yearly_stats;
+if (!el || !ys || !Array.isArray(ys.rows)) return;
+const rowsHtml = ys.rows.map(r => `
+<tr class="hover:bg-[var(--content)]">
+<td class="py-2 px-3 font-semibold tabular">${esc(r.year)} · ${esc(r.board)}</td>
+<td class="py-2 px-2.5 text-right tabular">${r.count}</td>
+<td class="py-2 px-2.5 text-right tabular">${r.pos_pct !== null ? r.pos_pct + "%" : "—"}</td>
+<td class="py-2 px-2.5 text-right tabular font-semibold">${r.median_gain_pct !== null ? fmtSigned(r.median_gain_pct, 1) : "—"}</td>
+<td class="py-2 px-2.5 text-right tabular">${r.avg_gain_pct !== null ? fmtSigned(r.avg_gain_pct, 1) : "—"}</td>
+<td class="py-2 px-3 text-right tabular">${r.median_sub_x !== null ? r.median_sub_x + "×" : "—"}</td>
+</tr>`).join("");
+el.innerHTML = `
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-[var(--muted-foreground)]">${ys.total_ipos || 0} Indian IPOs · Verified facts only (strictly no GMP)</span>
+<div class="flex items-center gap-2">
+<a href="./ipo-dataset.csv" download class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold text-[11px]">Download CSV ↓</a>
+<a href="./ipo-dataset.json" download class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold text-[11px]">Download JSON ↓</a>
+</div>
+</div>
+<div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+<table class="w-full text-xs text-left">
+<thead class="border-b border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--content)]">
+<tr>
+<th class="py-2 px-3 font-semibold">Year · Board</th>
+<th class="py-2 px-2.5 font-semibold text-right">IPOs</th>
+<th class="py-2 px-2.5 font-semibold text-right">Listed +</th>
+<th class="py-2 px-2.5 font-semibold text-right">Median Gain</th>
+<th class="py-2 px-2.5 font-semibold text-right">Avg Gain</th>
+<th class="py-2 px-3 font-semibold text-right">Median Sub</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[var(--border)]">${rowsHtml}</tbody>
+</table>
+</div>
+`;
+}
 function renderHealthBanner() {
 const el = document.getElementById("healthBanner");
 const mh = DATA.model_health;
@@ -2019,6 +2213,8 @@ if (extra.last_15) DATA.last_15 = extra.last_15;
 if (extra.anchor_perf) DATA.anchor_perf = extra.anchor_perf;
 if (extra.model_health) DATA.model_health = extra.model_health;
 if (extra.portfolio_reality) DATA.portfolio_reality = extra.portfolio_reality;
+if (extra.pipeline_status) DATA.pipeline_status = extra.pipeline_status;
+if (extra.yearly_stats) DATA.yearly_stats = extra.yearly_stats;
 if (extra.live_details && Array.isArray(DATA.live)) {
 DATA.live.forEach(r => {
 const k = String(r.ig_id ?? r.company_name ?? "");
@@ -2028,7 +2224,7 @@ if (extra.live_details[k]) Object.assign(r, extra.live_details[k]);
 if (extra.model_extra && DATA.model) Object.assign(DATA.model, extra.model_extra);
 if (extra.holdout_points && DATA.model) DATA.model.holdout_points = extra.holdout_points;
 fullDataLoaded = true;
-if (currentTab === "live" && currentLiveSub === "open") renderLive();
+if (currentTab === "live" && currentLiveSub === "open") { renderLive(); renderPipeline(); }
 })
 .catch(() => { fullDataPromise = null; });
 return fullDataPromise;
@@ -2037,6 +2233,7 @@ async function renderPanelIfNeeded(panel) {
 await ensureFullData();
 if (panel === "allot" && dirtyPanels.allot) {
 renderAllotment();
+renderRegistrarHub();
 dirtyPanels.allot = false;
 } else if (panel === "last15" && dirtyPanels.last15) {
 renderHealthBanner();
@@ -2045,6 +2242,7 @@ dirtyPanels.last15 = false;
 } else if (panel === "track" && dirtyPanels.track) {
 renderBacktest();
 renderCalibrationAndReality();
+renderYearlyStats();
 dirtyPanels.track = false;
 } else if (panel === "research" && dirtyPanels.research) {
 renderResearchHeader();
