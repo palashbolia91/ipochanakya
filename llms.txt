@@ -4,7 +4,7 @@
 
 - Live Dashboard: https://palashbolia91.github.io/ipochanakya/
 - Simple 1-Page Guide (Chanakya 101): https://palashbolia91.github.io/ipochanakya/101.html
-- Latest Snapshot: 2026-12-29 17:00 IST (target date: 2026-12-29)
+- Latest Snapshot: 2026-12-29 22:26 IST (target date: 2026-12-29)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
@@ -20,10 +20,10 @@
 - SME Walk-Forward: MAPE 10.57%, Dir Acc 74.3%, n=136 (note: NSE SME has a +90% listing-day price cap)
 
 ## Current Open IPO Snapshot
-- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 190.15x, Predicted Listing ₹139.97 (+72.8%), Listing Pop Odds 97.9%, Signal: **APPLY**
-- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 1.36x, Predicted Listing ₹113.27 (+6.9%), Listing Pop Odds 53.9%, Signal: **SELECTIVE**
-- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 5.58x, Predicted Listing ₹54.15 (-5.0%), Listing Pop Odds 23.1%, Signal: **AVOID**
-- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 3.25x, Predicted Listing ₹304.59 (+14.9%), Listing Pop Odds 89.4%, Signal: **APPLY**
+- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 195.63x, Predicted Listing ₹139.98 (+72.8%), Listing Pop Odds 97.9%, Signal: **APPLY**
+- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 1.41x, Predicted Listing ₹113.80 (+7.4%), Listing Pop Odds 54.2%, Signal: **SELECTIVE**
+- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 5.74x, Predicted Listing ₹54.21 (-4.9%), Listing Pop Odds 23.4%, Signal: **AVOID**
+- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 3.31x, Predicted Listing ₹305.04 (+15.1%), Listing Pop Odds 89.4%, Signal: **APPLY**
 
 ## Recent Track Record (Last 15 Listed)
 - HIT/CLOSE: 13 of 15 (HIT: 12, CLOSE: 1, MISS: 2)
