@@ -184,7 +184,7 @@ let lo = Math.min(...vals, 0), hi = Math.max(...vals, 0);
 const padY = Math.max((hi - lo) * 0.22, 5);
 lo = Math.floor(lo - padY);
 hi = Math.ceil(hi + padY);
-const W = 440, H = 190, PL = 46, PR = 20, PT = 18, PB = 34;
+const W = 440, H = 190, PL = 46, PR = 38, PT = 18, PB = 34;
 const totalSlots = pts.length + (hasActual ? 1 : 0);
 const sx = i => totalSlots === 1 ? (PL + W - PR) / 2 : PL + (i / (totalSlots - 1)) * (W - PL - PR);
 const sy = v => (H - PB) - ((v - lo) / Math.max(hi - lo, 1)) * (H - PT - PB);
@@ -202,7 +202,7 @@ const lbl = mode === "all" ? `${p.day} ${String(p.ts).slice(11, 16)}` : `${p.day
 return `<text x="${sx(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">${esc(lbl)}</text>`;
 }).join("") + (hasActual ? `<text x="${sx(actIdx).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--link)" font-size="10" font-weight="700">Actual</text>` : "");
 wrapEl.innerHTML = `
-<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Predicted listing gain trajectory">
+<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-width:100%;height:auto;" role="img" aria-label="Predicted listing gain trajectory">
 ${ticks.map(t => `<line x1="${PL}" y1="${sy(t).toFixed(1)}" x2="${W - PR}" y2="${sy(t).toFixed(1)}" stroke="${t === 0 ? "var(--muted-foreground)" : "var(--border)"}" stroke-width="1" stroke-dasharray="${t === 0 ? "4,4" : "none"}" opacity="${t === 0 ? 0.85 : 0.45}"/><text x="${PL - 7}" y="${(sy(t) + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground)" font-size="10">${t > 0 ? "+" : ""}${t}%</text>`).join("")}
 ${pts.length >= 2 ? `<polyline points="${linePts}" fill="none" stroke="var(--foreground)" stroke-width="2" opacity="0.72" stroke-linejoin="round"/>` : ""}
 ${actLine}
@@ -387,7 +387,7 @@ const convBadge = document.getElementById("convAiBadgeSlot");
 if (convBadge) convBadge.innerHTML = aiInsightBadge();
 }
 function aiInsightBadge(shortLbl = false) {
-return `<span class="ai-insight-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z" fill="url(#chanakyaAiGrad)"/><path d="M19 16L19.8 18.2L22 19L19.8 19.8L19 22L18.2 19.8L16 19L18.2 18.2L19 16Z" fill="#E5C287"/></svg>${shortLbl ? "AI" : "Chanakya AI Insight"}</span>`;
+return `<span class="ai-insight-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z" fill="#ECCB92"/><path d="M19 16L19.8 18.2L22 19L19.8 19.8L19 22L18.2 19.8L16 19L18.2 18.2L19 16Z" fill="#93CBFA"/></svg>${shortLbl ? "AI" : "Chanakya AI Insight"}</span>`;
 }
 function computeNextRunIst() {
 try {
@@ -800,7 +800,7 @@ document.getElementById("drawerContent").innerHTML = `
 <span class="text-xs text-[var(--muted-foreground)]">${esc(r.category)} · ${r.model_used === "day2_fallback" ? "Day-2 model" : "Closing-day model"}</span>
 </div>
 <h3 class="text-lg font-bold mt-1.5 leading-tight break-words">${esc(r.company_name)}</h3>
-<div class="text-xs text-[var(--muted-foreground)] mt-1 tabular flex flex-wrap items-center gap-1.5">${closingBadgeHtml(r, true)} <span>· Size ${fmtCr(r.issue_size_cr, 1)} · Bid upd. ${esc(r.latest_bid_time || "—")}</span></div>
+<div class="text-xs text-[var(--muted-foreground)] mt-1.5 tabular drawer-meta-row">${closingBadgeHtml(r, true)}<span>Size ${fmtCr(r.issue_size_cr, 1)}</span><span>Bid upd. ${esc(r.latest_bid_time || "—")}</span></div>
 ${r.company_about ? `<p class="text-[11.5px] leading-relaxed text-[var(--muted-foreground)] mt-2 pt-2 border-t border-[var(--border)]"><strong class="text-[var(--foreground)]">What they do:</strong> ${esc(r.company_about)}</p>` : ""}
 </div>
 <div class="flex items-center gap-1.5 shrink-0">
@@ -820,7 +820,7 @@ ${rhpScore !== undefined && rhpScore !== null ? `<span class="px-1.5 py-0.5 roun
 ${stalePill}
 </div>
 </div>
-<div class="grid grid-cols-3 gap-2 text-center bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5">
+<div class="drawer-kpis bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5">
 <div>
 <div class="text-[10px] text-[var(--muted-foreground)]">Pred. Listing</div>
 <div class="text-sm sm:text-base font-bold tabular mt-0.5" style="color:${gainClr}">₹${fmtNum(r.pred_listing_price, 2)}</div>
@@ -828,19 +828,19 @@ ${stalePill}
 </div>
 <div>
 <div class="text-[10px] text-[var(--muted-foreground)]">±5% Band</div>
-<div class="text-xs sm:text-sm font-bold tabular mt-1">${esc(r.range_pm5_price || "—")}</div>
+<div class="text-[11px] sm:text-sm font-bold tabular mt-1">${esc(r.range_pm5_price || "—")}</div>
 <div class="text-[10px] text-[var(--muted-foreground)] tabular">P(±5%): ${(r.emp_within_5pct !== null && r.emp_within_5pct !== undefined) ? `${r.emp_within_5pct}%` : "—"}</div>
 </div>
 <div>
-<div class="text-[10px] text-[var(--muted-foreground)]">Listing Pop Odds</div>
+<div class="text-[10px] text-[var(--muted-foreground)]">Pop Odds</div>
 <div class="text-sm sm:text-base font-bold tabular mt-0.5">${fmtNum(r.prob_positive_pct, 0)}%</div>
 <div class="text-[10px] text-[var(--muted-foreground)] tabular">Sub ${fmtX(r.live_sub_total_x, 2)}</div>
 </div>
 </div>
-<div class="space-y-1.5 text-xs leading-snug">
-<div class="flex items-start gap-2"><span class="font-bold shrink-0" style="color:var(--success)">Bull:</span><span class="text-[var(--foreground)]">${esc(bullTxt)}</span></div>
-<div class="flex items-start gap-2"><span class="font-bold shrink-0" style="color:var(--warning)">Bear:</span><span class="text-[var(--foreground)]">${esc(bearTxt)}</span></div>
-<div class="flex items-start gap-2"><span class="font-bold shrink-0" style="color:var(--error)">Red Flag:</span><span class="text-[var(--foreground)]">${esc(flagTxt)}</span></div>
+<div class="drawer-bullets">
+<span class="font-bold" style="color:var(--success)">Bull</span><span class="text-[var(--foreground)]">${esc(bullTxt)}</span>
+<span class="font-bold" style="color:var(--warning)">Bear</span><span class="text-[var(--foreground)]">${esc(bearTxt)}</span>
+<span class="font-bold" style="color:var(--error)">Red Flag</span><span class="text-[var(--foreground)]">${esc(flagTxt)}</span>
 </div>
 ${ins?.verdict_rationale ? `<p class="text-[11px] text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] leading-relaxed">${esc(smartTrimJs(ins.verdict_rationale, 320))}</p>` : `<p class="text-[11px] text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] leading-relaxed">${esc(smartTrimJs(r.drivers || "Quantitative forecast derived strictly from demand, anchor & macro inputs (no GMP).", 260))}</p>`}
 </div>
@@ -851,15 +851,15 @@ ${ins?.verdict_rationale ? `<p class="text-[11px] text-[var(--muted-foreground)]
 <span class="text-xs font-bold">D1 → D3 Gain Trajectory</span>
 ${trajTrendBadge(traj)}
 </div>
-<div class="inline-flex p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[10px]">
-<button id="drawerTrajDaily" type="button" class="tab-seg active px-2 py-0.5 rounded-md text-[var(--muted-foreground)] cursor-pointer">Daily D1–D3</button>
-<button id="drawerTrajAll" type="button" class="tab-seg px-2 py-0.5 rounded-md text-[var(--muted-foreground)] cursor-pointer">All Snapshots</button>
+<div class="drawer-traj-toggle">
+<button id="drawerTrajDaily" type="button" class="drawer-traj-btn active">Daily D1–D3</button>
+<button id="drawerTrajAll" type="button" class="drawer-traj-btn">All Snapshots</button>
 </div>
 </div>
-<div id="drawerTrajChart" class="w-full relative"></div>
+<div id="drawerTrajChart" class="w-full relative overflow-hidden"></div>
 <div id="drawerTrajTip" class="scatter-tip hidden fixed z-[60] px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs"></div>
 </div>
-<div class="grid grid-cols-4 gap-2 text-center text-xs">
+<div class="drawer-subs text-xs">
 <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2"><div class="text-[10px] text-[var(--muted-foreground)]">Total</div><div class="font-bold tabular mt-0.5">${fmtX(r.live_sub_total_x, 2)}</div></div>
 <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2"><div class="text-[10px] text-[var(--muted-foreground)]">QIB</div><div class="font-bold tabular mt-0.5">${fmtX(r.live_qib_x, 2)}</div></div>
 <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2"><div class="text-[10px] text-[var(--muted-foreground)]">NII</div><div class="font-bold tabular mt-0.5">${fmtX(r.live_nii_x, 2)}</div></div>
@@ -964,14 +964,8 @@ const isZip = r.rhp_url && /\.zip(\?|$)/i.test(String(r.rhp_url));
 const rhpLink = r.rhp_url ? `<a href="${esc(r.rhp_url)}" target="_blank" rel="noopener noreferrer" title="${isZip ? "Downloads a ZIP archive from NSE/SEBI" : "Opens official SEBI RHP filing"}" class="text-[var(--link)] hover:underline font-semibold whitespace-nowrap">SEBI RHP${isZip ? " (ZIP)" : ""} ↗</a>` : "";
 el.innerHTML = `
 <div class="flex flex-wrap items-center justify-between gap-2">
-<div class="flex items-center gap-1.5">
-<span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ai-pill">RHP SCAN</span>
-<span class="font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Red-Flag Scanner</span>
-</div>
-<div class="flex items-center gap-2">
 ${rhpLink}
 <span class="px-2 py-0.5 rounded-full micro-chip ${cls} tabular" title="Rubric score: >=70 Low Risk, 50-69 Moderate Risk, <50 High Risk">Rubric: ${score}/100 · ${esc(sc.risk_grade)}</span>
-</div>
 </div>
 <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
 <div class="space-y-1">
@@ -991,7 +985,7 @@ ${(sc.red_flags || []).length ? `<div class="space-y-1.5">${sc.red_flags.map(f =
 ${(sc.green_flags || []).length ? `<div class="space-y-1">${sc.green_flags.map(g => `
 <div class="flex items-start gap-1.5 text-[11px] leading-snug"><span style="color:var(--success);font-weight:700;">OK</span><span><strong class="text-[var(--foreground)]">${esc(g.title)}</strong> <span class="text-[var(--muted-foreground)]">— ${esc(g.detail)}</span></span></div>`).join("")}</div>` : ""}
 <div class="text-[11px] text-[var(--muted-foreground)] pt-1.5 border-t border-[var(--border)] space-y-1">
-<div><strong class="text-[var(--foreground)]">Qualitative note:</strong> ${esc(sc.summary)}</div>
+<div><strong class="text-[var(--foreground)]">Qualitative note:</strong> ${esc(smartTrimJs(sc.summary, 280))}</div>
 <div class="text-[10px] opacity-75">${sc.powered_by === "rule_engine" ? "Deterministic rule engine" : "Qualitative summary separate from rubric score"}</div>
 </div>
 </div>
@@ -1028,7 +1022,7 @@ const hasMore = roster.length > 6;
 const renderRows = list => list.map(a => `
 <div class="px-2.5 py-1.5 flex items-start justify-between gap-2 text-[11px]">
 <div class="min-w-0 flex items-start gap-1.5">
-${a.tier1 ? `<span class="px-1 py-0.2 mt-0.5 rounded text-[9px] font-bold sig-apply shrink-0">T1</span>` : ""}
+${a.tier1 ? `<span class="px-1 py-0.5 mt-0.5 rounded text-[9px] font-bold sig-apply shrink-0">T1</span>` : ""}
 <span class="break-words font-medium leading-snug" title="${esc(a.name)}">${esc(a.name)}</span>
 </div>
 <div class="shrink-0 tabular text-right whitespace-nowrap">
@@ -1037,17 +1031,14 @@ ${a.pct_alloc !== null ? `<span class="text-[var(--muted-foreground)]"> (${fmtNu
 </div>
 </div>`).join("");
 el.innerHTML = `
-<div class="flex flex-wrap items-center justify-between gap-2">
-<span class="font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Anchor Book (${totalFunds} Funds)</span>
+<div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] tabular">
+<span>Total: <strong>₹${fmtNum(r.anchor_amount_cr, 1)} Cr</strong> (${fmtNum(r.anchor_pct, 1)}% of issue)</span>
 <div class="flex items-center gap-1.5">
 ${t1 !== null && t1 !== undefined ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t1 >= 40 ? "sig-apply" : (t1 > 0 ? "sig-selective" : "sig-avoid")}">T1: ${fmtNum(t1, 0)}%</span>` : ""}
 ${top3 !== null && top3 !== undefined && top3 >= 70 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold sig-selective">Top-3: ${fmtNum(top3, 0)}%</span>` : ""}
+<span class="text-[var(--muted-foreground)]">${r.anchor_tier1_count || 0}/${totalFunds} T1</span>
 </div>
-</div>
-<div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 space-y-2">
-<div class="flex flex-wrap justify-between text-[11px] tabular">
-<span>Total: <strong>₹${fmtNum(r.anchor_amount_cr, 1)} Cr</strong> (${fmtNum(r.anchor_pct, 1)}% of issue)</span>
-<span class="text-[var(--muted-foreground)]">Tier-1: ${r.anchor_tier1_count || 0}/${totalFunds} funds</span>
 </div>
 <div id="anchorRosterList" class="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--background)] overflow-hidden">
 ${renderRows(roster.slice(0, 6))}
