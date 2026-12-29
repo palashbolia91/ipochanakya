@@ -6,7 +6,7 @@
 - Simple 1-Page Guide (Chanakya 101): https://palashbolia91.github.io/ipochanakya/101.html
 - Auto-Updating Calendar Feed (.ics): https://palashbolia91.github.io/ipochanakya/calendar.ics
 - Open Dataset (No GMP): https://palashbolia91.github.io/ipochanakya/ipo-dataset.csv | https://palashbolia91.github.io/ipochanakya/ipo-dataset.json
-- Latest Snapshot: 2026-12-30 00:28 IST (target date: 2026-12-30)
+- Latest Snapshot: 2026-12-30 03:02 IST (target date: 2026-12-30)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
@@ -22,10 +22,10 @@
 - SME Walk-Forward: MAPE 10.57%, Dir Acc 74.3%, n=136 (note: NSE SME has a +90% listing-day price cap)
 
 ## Current Open IPO Snapshot
-- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 195.63x, Predicted Listing ₹117.28 (+44.8%), Listing Pop Odds 75.1%, Signal: **APPLY**
-- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 1.41x, Predicted Listing ₹104.60 (-1.3%), Listing Pop Odds 33.4%, Signal: **AVOID**
-- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 5.74x, Predicted Listing ₹54.17 (-5.0%), Listing Pop Odds 20.3%, Signal: **AVOID**
-- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 3.31x, Predicted Listing ₹263.44 (-0.6%), Listing Pop Odds 52.9%, Signal: **AVOID**
+- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 195.63x, Predicted Listing ₹139.30 (+72.0%), Listing Pop Odds 97.9%, Signal: **APPLY**
+- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 1.41x, Predicted Listing ₹113.83 (+7.4%), Listing Pop Odds 56.5%, Signal: **SELECTIVE**
+- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 5.74x, Predicted Listing ₹53.48 (-6.2%), Listing Pop Odds 21.8%, Signal: **AVOID**
+- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 3.31x, Predicted Listing ₹304.30 (+14.8%), Listing Pop Odds 90.7%, Signal: **APPLY**
 
 ## Recent Track Record (Last 15 Listed)
 - HIT/CLOSE: 13 of 15 (HIT: 12, CLOSE: 1, MISS: 2)

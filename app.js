@@ -800,7 +800,7 @@ document.getElementById("drawerContent").innerHTML = `
 <div class="flex flex-wrap items-center gap-1.5">
 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${sigClass(r.signal)}">${esc(r.signal)}</span>
 ${borderlineTag(r)}
-<span class="text-xs text-[var(--muted-foreground)]">${esc(r.category)} · ${r.model_used === "day2_fallback" ? "Day-2 model" : "Closing-day model"}</span>
+<span class="text-xs text-[var(--muted-foreground)]">${esc(r.category)} · ${r.prediction_stage === "closing_day_awaiting_d3_bids" ? "D3 awaiting bids · Day-2 model" : (r.prediction_stage === "closing_day_early" ? "D3 early (<2 PM) · Day-2 model" : (r.model_used === "day2_fallback" ? "Day-2 model" : "Closing-day model"))}</span>
 </div>
 <h3 class="text-lg font-bold mt-1.5 leading-tight break-words">${esc(r.company_name)}</h3>
 <div class="text-xs text-[var(--muted-foreground)] mt-1.5 tabular drawer-meta-row">${closingBadgeHtml(r, true)}<span>Size ${fmtCr(r.issue_size_cr, 1)}</span><span>Bid upd. ${esc(r.latest_bid_time || "—")}</span><span class="src-tag src-fact" title="Exchange / RHP verified facts">FACT</span></div>
