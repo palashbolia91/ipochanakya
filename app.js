@@ -842,7 +842,6 @@ ${stalePill}
 <span class="font-bold" style="color:var(--warning)">Bear</span><span class="text-[var(--foreground)]">${esc(bearTxt)}</span>
 <span class="font-bold" style="color:var(--error)">Red Flag</span><span class="text-[var(--foreground)]">${esc(flagTxt)}</span>
 </div>
-${ins?.verdict_rationale ? `<p class="text-[11px] text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] leading-relaxed">${esc(smartTrimJs(ins.verdict_rationale, 320))}</p>` : `<p class="text-[11px] text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] leading-relaxed">${esc(smartTrimJs(r.drivers || "Quantitative forecast derived strictly from demand, anchor & macro inputs (no GMP).", 260))}</p>`}
 </div>
 <!-- D1 → D2 → D3 Predicted Gain Line Chart -->
 <div id="drawerTrajSection" class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
@@ -858,6 +857,7 @@ ${trajTrendBadge(traj)}
 </div>
 <div id="drawerTrajChart" class="w-full relative overflow-hidden"></div>
 <div id="drawerTrajTip" class="scatter-tip hidden fixed z-[60] px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs"></div>
+${ins?.verdict_rationale ? `<p class="text-[11px] text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] leading-relaxed">${esc(smartTrimJs(ins.verdict_rationale, 320))}</p>` : `<p class="text-[11px] text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] leading-relaxed">${esc(smartTrimJs(r.drivers || "Quantitative forecast derived strictly from demand, anchor & macro inputs (no GMP).", 260))}</p>`}
 </div>
 <div class="drawer-subs text-xs">
 <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2"><div class="text-[10px] text-[var(--muted-foreground)]">Total</div><div class="font-bold tabular mt-0.5">${fmtX(r.live_sub_total_x, 2)}</div></div>
@@ -985,7 +985,7 @@ ${(sc.red_flags || []).length ? `<div class="space-y-1.5">${sc.red_flags.map(f =
 ${(sc.green_flags || []).length ? `<div class="space-y-1">${sc.green_flags.map(g => `
 <div class="flex items-start gap-1.5 text-[11px] leading-snug"><span style="color:var(--success);font-weight:700;">OK</span><span><strong class="text-[var(--foreground)]">${esc(g.title)}</strong> <span class="text-[var(--muted-foreground)]">— ${esc(g.detail)}</span></span></div>`).join("")}</div>` : ""}
 <div class="text-[11px] text-[var(--muted-foreground)] pt-1.5 border-t border-[var(--border)] space-y-1">
-<div><strong class="text-[var(--foreground)]">Qualitative note:</strong> ${esc(smartTrimJs(sc.summary, 280))}</div>
+<div><strong class="text-[var(--foreground)]">Qualitative note:</strong> ${esc((() => { const s = smartTrimJs(sc.summary, 280); if (s && !/[.!?…"']$/.test(s) && s.includes(" ")) { const i = s.lastIndexOf(" "); return (i > 60 ? s.slice(0, i).replace(/[,;:\s]+$/, "") : s) + "…"; } return s; })())}</div>
 <div class="text-[10px] opacity-75">${sc.powered_by === "rule_engine" ? "Deterministic rule engine" : "Qualitative summary separate from rubric score"}</div>
 </div>
 </div>
@@ -1315,13 +1315,13 @@ ${isAvoid ? `<div class="rounded-lg px-2.5 py-1 text-[10px] sig-avoid"><strong>C
 <th class="py-1 pl-1.5 font-semibold text-right whitespace-nowrap" title="Expected Value = Allotment Odds × Profit if Allotted">EV ₹</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-[var(--border)]/60">
+<tbody class="divide-y divide-[var(--border)]">
 ${sortedOdds.map((o, oi) => {
 const prob = Number(o.prob_pct || 0);
 const [lbl, cls, clr] = oddsTier(prob);
 const ev = Number(o.ev_inr ?? 0);
 return `
-<tr class="${oi === 0 ? "bg-[var(--content)]/60" : ""}">
+<tr class="${oi === 0 ? "bg-[var(--content)]" : ""}">
 <td class="py-1.5 pr-2 whitespace-nowrap">
 <span class="inline-flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full shrink-0" style="background:${clr}" title="${lbl}"></span>
@@ -1331,7 +1331,7 @@ return `
 <td class="py-1.5 px-1.5 text-right tabular whitespace-nowrap font-medium text-[var(--foreground)]">${fmtINR(o.min_capital_inr)}</td>
 <td class="py-1.5 px-2 text-right tabular whitespace-nowrap">
 <span class="inline-flex items-center justify-end gap-1.5">
-<span class="hidden sm:inline-block w-12 h-1.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]/60">
+<span class="hidden sm:inline-block w-12 h-1.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
 <span class="block h-full rounded-full" style="width:${Math.min(Math.max(prob, 3), 100)}%; background:${clr}"></span>
 </span>
 <strong style="color:${clr}">${fmtNum(prob, prob >= 10 ? 0 : 1)}%</strong>
@@ -1518,7 +1518,7 @@ document.getElementById("last15Summary").innerHTML = [
 <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${sub}</div>
 </div>
 `).join("");
-const srcTag = s => s === "LIVE" ? `<span class="ml-1 px-1 py-0.2 rounded text-[9px] font-bold sig-apply">LIVE</span>` : (s === "OOS" ? `<span class="ml-1 px-1 py-0.2 rounded text-[9px] font-bold ai-pill">NEW</span>` : "");
+const srcTag = s => s === "LIVE" ? `<span class="ml-1 px-1 py-0.5 rounded text-[9px] font-bold sig-apply">LIVE</span>` : (s === "OOS" ? `<span class="ml-1 px-1 py-0.5 rounded text-[9px] font-bold ai-pill">NEW</span>` : "");
 const savesStrip = document.getElementById("noGmpSavesStrip");
 const saveSet = new Set();
 const saves = rows.filter(r => r.signal === "AVOID" && Number(r.final_sub_total_x || 0) >= 2.0 && Number(r.actual_gain_pct) <= 0.0)
@@ -1884,7 +1884,7 @@ moreBtn.textContent = hoShowAll ? "Show top 15" : `Show all ${totalRows} rows`;
 document.getElementById("hoTableBody").innerHTML = visibleRows.map(({p, gErr, pErrPct, ape}) => {
 const clr = ape <= 5 ? "var(--success)" : (ape <= 10 ? "var(--warning)" : "var(--error)");
 const src = p[9] || "WF";
-const srcPill = src === "LIVE" ? `<span class="ml-1 px-1 py-0.2 rounded text-[9px] font-bold sig-apply">LIVE</span>` : (src === "OOS" ? `<span class="ml-1 px-1 py-0.2 rounded text-[9px] font-bold ai-pill">NEW</span>` : "");
+const srcPill = src === "LIVE" ? `<span class="ml-1 px-1 py-0.5 rounded text-[9px] font-bold sig-apply">LIVE</span>` : (src === "OOS" ? `<span class="ml-1 px-1 py-0.5 rounded text-[9px] font-bold ai-pill">NEW</span>` : "");
 return `
 <tr class="hover:bg-[var(--content)]">
 <td class="py-2 px-3.5 whitespace-nowrap tabular text-[var(--muted-foreground)]">${esc(p[5])}</td>
@@ -1953,14 +1953,14 @@ return `<div class="space-y-1">
 <span>Pred <strong>${b.pred_pct !== null ? p.toFixed(1) + "%" : "—"}</strong> · Actual <strong style="color:var(--success)">${b.actual_pct !== null ? a.toFixed(1) + "%" : "—"}</strong></span>
 </div>
 <div class="relative h-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
-<div class="absolute inset-y-0 left-0 opacity-45" style="width:${p}%;background:var(--primary)"></div>
-<div class="absolute inset-y-0 left-0 opacity-85" style="width:${a}%;background:var(--success)"></div>
+<div class="absolute" style="top:0;bottom:0;left:0;width:${p}%;background:var(--primary);opacity:0.45"></div>
+<div class="absolute" style="top:0;bottom:0;left:0;width:${a}%;background:var(--success);opacity:0.88"></div>
 </div>
 </div>`;
 }).join("")}</div>
 <div class="flex flex-wrap gap-4 text-[11px] text-[var(--muted-foreground)] pt-1">
-<span class="inline-flex items-center gap-1.5"><span class="w-3 h-2 rounded inline-block" style="background:var(--primary);opacity:.55"></span>Avg predicted chance</span>
-<span class="inline-flex items-center gap-1.5"><span class="w-3 h-2 rounded inline-block" style="background:var(--success)"></span>Actual % positive</span>
+<span class="inline-flex items-center gap-1.5"><span class="rounded inline-block" style="width:12px;height:8px;background:var(--primary);opacity:.55"></span>Avg predicted chance</span>
+<span class="inline-flex items-center gap-1.5"><span class="rounded inline-block" style="width:12px;height:8px;background:var(--success)"></span>Actual % positive</span>
 </div>`;
 }
 const rEl = document.getElementById("realityBody");
