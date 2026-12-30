@@ -1113,6 +1113,15 @@ const promLine = (r.promoter_pre_pct !== null && r.promoter_pre_pct !== undefine
 const lmLine = (r.lead_managers && r.lead_managers.length) ? `BRLM: ${esc(r.lead_managers[0])}` : "";
 const isZip = r.rhp_url && /\.zip(\?|$)/i.test(String(r.rhp_url));
 const rhpLink = r.rhp_url ? `<a href="${esc(r.rhp_url)}" target="_blank" rel="noopener noreferrer" title="${isZip ? "Downloads a ZIP archive from NSE/SEBI" : "Opens official SEBI RHP filing"}" class="text-[var(--link)] hover:underline font-semibold whitespace-nowrap">SEBI RHP${isZip ? " (ZIP)" : ""} ↗</a>` : "";
+const cleanFlagDetail = txt => {
+const s = String(txt || "").trim();
+if (!s) return "";
+if (s.length >= 90 && !/[.!?…"')]$/.test(s) && s.includes(" ")) {
+const i = s.lastIndexOf(" ");
+return (i > 40 ? s.slice(0, i).replace(/[,;:\s]+$/, "") : s) + "…";
+}
+return s;
+};
 el.innerHTML = `
 <div class="flex flex-wrap items-center justify-between gap-2">
 ${rhpLink}
@@ -1131,10 +1140,10 @@ ${rhpLink}
 ${(sc.red_flags || []).length ? `<div class="space-y-1.5">${sc.red_flags.map(f => `
 <div class="flex items-start gap-2 bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5">
 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 mt-0.5 ${sevCls(f.severity)}">${esc(f.severity)}</span>
-<div class="leading-snug"><strong class="text-[var(--foreground)]">${esc(f.title)}</strong> <span class="text-[var(--muted-foreground)]">— ${esc(f.detail)}</span></div>
+<div class="leading-snug"><strong class="text-[var(--foreground)]">${esc(f.title)}</strong> <span class="text-[var(--muted-foreground)]">— ${esc(cleanFlagDetail(f.detail))}</span></div>
 </div>`).join("")}</div>` : ""}
 ${(sc.green_flags || []).length ? `<div class="space-y-1">${sc.green_flags.map(g => `
-<div class="flex items-start gap-1.5 text-[11px] leading-snug"><span style="color:var(--success);font-weight:700;">OK</span><span><strong class="text-[var(--foreground)]">${esc(g.title)}</strong> <span class="text-[var(--muted-foreground)]">— ${esc(g.detail)}</span></span></div>`).join("")}</div>` : ""}
+<div class="flex items-start gap-1.5 text-[11px] leading-snug"><span style="color:var(--success);font-weight:700;">OK</span><span><strong class="text-[var(--foreground)]">${esc(g.title)}</strong> <span class="text-[var(--muted-foreground)]">— ${esc(cleanFlagDetail(g.detail))}</span></span></div>`).join("")}</div>` : ""}
 <div class="text-[11px] text-[var(--muted-foreground)] pt-1.5 border-t border-[var(--border)] space-y-1">
 <div><strong class="text-[var(--foreground)]">Qualitative note:</strong> ${esc((() => { const s = smartTrimJs(sc.summary, 280); if (s && !/[.!?…"']$/.test(s) && s.includes(" ")) { const i = s.lastIndexOf(" "); return (i > 60 ? s.slice(0, i).replace(/[,;:\s]+$/, "") : s) + "…"; } return s; })())}</div>
 <div class="text-[10px] opacity-75">${sc.powered_by === "rule_engine" ? "Deterministic rule engine" : "Qualitative summary separate from rubric score"}</div>
