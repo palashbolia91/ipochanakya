@@ -6,7 +6,7 @@
 - Simple 1-Page Guide (Chanakya 101): https://palashbolia91.github.io/ipochanakya/101.html
 - Auto-Updating Calendar Feed (.ics): https://palashbolia91.github.io/ipochanakya/calendar.ics
 - Open Dataset (No GMP): https://palashbolia91.github.io/ipochanakya/ipo-dataset.csv | https://palashbolia91.github.io/ipochanakya/ipo-dataset.json
-- Latest Snapshot: 2026-12-30 14:44 IST (target date: 2026-12-30)
+- Latest Snapshot: 2026-12-30 14:58 IST (target date: 2026-12-30)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
@@ -22,13 +22,13 @@
 - SME Walk-Forward: MAPE 10.48%, Dir Acc 74.8%, n=139 (note: NSE SME has a +90% listing-day price cap)
 
 ## Current Open IPO Snapshot
-- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 669.13x, Predicted Listing ₹134.38 (+65.9%), Listing Pop Odds 97.6%, Signal: **APPLY**
-- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 3.45x, Predicted Listing ₹105.35 (-0.6%), Listing Pop Odds 40.5%, Signal: **AVOID**
-- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 9.54x, Predicted Listing ₹54.37 (-4.6%), Listing Pop Odds 19.6%, Signal: **AVOID**
-- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 7.33x, Predicted Listing ₹266.38 (+0.5%), Listing Pop Odds 55.8%, Signal: **AVOID**
+- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 754.38x, Predicted Listing ₹134.96 (+66.6%), Chance of Profit 97.8%, Signal: **APPLY**
+- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 3.97x, Predicted Listing ₹105.32 (-0.6%), Chance of Profit 41.1%, Signal: **AVOID**
+- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 10.11x, Predicted Listing ₹54.34 (-4.7%), Chance of Profit 19.6%, Signal: **AVOID**
+- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 8.70x, Predicted Listing ₹270.17 (+1.9%), Chance of Profit 63.7%, Signal: **AVOID**
 
 ## Recent Track Record (Last 15 Listed)
-- HIT/CLOSE: 13 of 15 (HIT: 12, CLOSE: 1, MISS: 2)
+- HIT/CLOSE: 13 of 15 (HIT: 10, CLOSE: 3, MISS: 2)
 - Average Listing Price Error (APE): 4.88%
 
 ## Core Tools on the Dashboard

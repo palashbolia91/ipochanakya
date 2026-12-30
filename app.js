@@ -641,7 +641,7 @@ ${closingBadgeHtml(r)}
 ${aiInsightBadge(true)}
 <span class="font-extrabold text-sm" style="color:${gainClr}">${fmtSigned(r.pred_listing_gain_pct, 1)}</span>
 </div>
-<div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 flex items-center justify-end gap-1 flex-wrap" title="Listing Pop Odds = probability of listing above issue price">${borderlineTag(r)}<span>₹${fmtNum(r.pred_listing_price, 1)} · <strong>${fmtNum(prob, 0)}%</strong> Pop · ±5%: ${w5p}</span></div>
+<div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 flex items-center justify-end gap-1 flex-wrap" title="Chance of listing above issue price (0%+)">${borderlineTag(r)}<span>₹${fmtNum(r.pred_listing_price, 1)} · <strong>${fmtNum(prob, 0)}%</strong> Profit Odds · ±5%: ${w5p}</span></div>
 </td>
 <td class="py-2 px-3 text-right tabular whitespace-nowrap">
 <div class="font-semibold text-[var(--foreground)]">${esc(bestLabel)}</div>
@@ -679,7 +679,7 @@ return `
 <div class="grid grid-cols-3 gap-2 text-center bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
 <div><div class="text-[10px] text-[var(--muted-foreground)]">Issue ₹</div><div class="font-bold tabular text-xs sm:text-sm">₹${fmtNum(r.issue_price, 0)}</div></div>
 <div><div class="text-[10px] text-[var(--muted-foreground)]">Pred Gain</div><div class="font-bold tabular text-xs sm:text-sm" style="color:${gainClr}">${fmtSigned(r.pred_listing_gain_pct, 1)}</div></div>
-<div><div class="text-[10px] text-[var(--muted-foreground)]">Pop Odds</div><div class="font-bold tabular text-xs sm:text-sm">${fmtNum(r.prob_positive_pct, 0)}%</div></div>
+<div><div class="text-[10px] text-[var(--muted-foreground)]">Profit Odds</div><div class="font-bold tabular text-xs sm:text-sm">${fmtNum(r.prob_positive_pct, 0)}%</div></div>
 </div>
 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
 <span class="text-[var(--muted-foreground)] tabular">Sub <strong class="text-[var(--foreground)]">${fmtX(r.live_sub_total_x, 2)}</strong> · QIB ${fmtX(r.live_qib_x, 1)}</span>
@@ -885,7 +885,7 @@ ${stalePill}
 <div class="text-[10px] text-[var(--muted-foreground)] tabular">P(±5%): ${(r.emp_within_5pct !== null && r.emp_within_5pct !== undefined) ? `${r.emp_within_5pct}%` : "—"}</div>
 </div>
 <div>
-<div class="text-[10px] text-[var(--muted-foreground)]">Pop Odds <span class="src-tag src-est">EST</span></div>
+<div class="text-[10px] text-[var(--muted-foreground)]">Profit Odds <span class="src-tag src-est">EST</span></div>
 <div class="text-sm sm:text-base font-bold tabular mt-0.5">${fmtNum(r.prob_positive_pct, 0)}%</div>
 <div class="text-[10px] text-[var(--muted-foreground)] tabular">Sub ${fmtX(r.live_sub_total_x, 2)}</div>
 </div>
@@ -1606,19 +1606,25 @@ ${saves.map(s => `
 savesStrip.classList.add("hidden");
 }
 }
+const sigCallCls = sc => (sc === "SAVED" || sc === "GOOD SKIP" || sc === "RIGHT CALL" || sc === "GOOD PICK") ? "sig-apply" : ((sc === "MISSED GAIN" || sc === "SMALL MISS" || sc === "FLAT / OK") ? "sig-selective" : "sig-avoid");
+const sigCallTag = r => {
+const sc = String(r.signal_call || "");
+if (!sc) return "";
+return `<div class="mt-0.5"><span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold whitespace-nowrap ${sigCallCls(sc)}">${esc(sc)}</span></div>`;
+};
 document.getElementById("last15FullBody").innerHTML = rows.map(r => `
 <tr class="hover:bg-[var(--content)] transition">
 <td class="py-2.5 px-3.5 whitespace-nowrap tabular text-[var(--muted-foreground)]">${esc(r.listing_date)}</td>
-<td class="py-2.5 px-3 font-medium">${esc(r.company_name)} <span class="text-[var(--muted-foreground)] font-normal">· ${esc(r.category)}</span>${srcTag(r.source)}${saveSet.has(r.company_name) ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold nogmp-pill whitespace-nowrap">GOOD SKIP</span>` : ""}</td>
-<td class="py-2.5 px-3"><span class="seal-flat ${sigClass(r.signal)}">${esc(r.signal)}</span></td>
+<td class="py-2.5 px-3 font-medium">${esc(r.company_name)} <span class="text-[var(--muted-foreground)] font-normal">· ${esc(r.category)}</span>${srcTag(r.source)}</td>
+<td class="py-2.5 px-3"><span class="seal-flat ${sigClass(r.signal)}">${esc(r.signal)}</span>${sigCallTag(r)}</td>
 <td class="py-2.5 px-3 text-right tabular">${r.final_sub_total_x !== null ? fmtX(r.final_sub_total_x, 1) : "—"}</td>
 <td class="py-2.5 px-3 text-right tabular">₹${fmtNum(r.issue_price, 0)}</td>
 <td class="py-2.5 px-3 text-right tabular">₹${fmtNum(r.pred_listing_price, 2)}</td>
 <td class="py-2.5 px-3 text-right tabular font-bold">₹${fmtNum(r.actual_listing_price, 2)}</td>
 <td class="py-2.5 px-3 text-right tabular whitespace-nowrap">${fmtSigned(r.pred_gain_pct, 1)} / <strong>${fmtSigned(r.actual_gain_pct, 1)}</strong></td>
-<td class="py-2.5 px-3 text-right tabular whitespace-nowrap" style="color:${r.price_ape_pct <= 5 ? "var(--success)" : (r.price_ape_pct <= 10 ? "var(--warning)" : "var(--error)")}">${r.price_err_inr >= 0 ? "+" : "−"}₹${Math.abs(r.price_err_inr).toFixed(2)}</td>
+<td class="py-2.5 px-3 text-right tabular whitespace-nowrap" style="color:${r.price_ape_pct <= 5 ? "var(--success)" : (r.price_ape_pct <= 12 ? "var(--warning)" : "var(--error)")}">${r.price_err_inr >= 0 ? "+" : "−"}₹${Math.abs(r.price_err_inr).toFixed(2)}</td>
 <td class="py-2.5 px-3">${errorBarHtml(r.signed_price_err_pct)}</td>
-<td class="py-2.5 px-3.5 text-center whitespace-nowrap"><span class="seal-flat ${checkCls(r.check)}">${checkLbl(r.check)}</span></td>
+<td class="py-2.5 px-3.5 text-center whitespace-nowrap" title="Strict price error: ${Number(r.price_ape_pct || 0).toFixed(1)}% (HIT ≤5%, CLOSE 5–12%, MISS >12%)"><span class="seal-flat ${checkCls(r.check)}">${checkLbl(r.check)}</span></td>
 </tr>
 `).join("");
 renderConvergence();
@@ -1841,7 +1847,7 @@ return `
 document.getElementById("catMetrics").innerHTML = [
 ["Mainboard", `R² ${m.by_cat.Mainboard.r2 >= 0 ? "+" : ""}${m.by_cat.Mainboard.r2.toFixed(3)}`, `MAE ${m.by_cat.Mainboard.mae_gain_pct}% · Win/Loss ${m.by_cat.Mainboard.dir_acc_pct}%`],
 ["SME", `R² ${m.by_cat.SME.r2 >= 0 ? "+" : ""}${m.by_cat.SME.r2.toFixed(3)}`, `MAE ${m.by_cat.SME.mae_gain_pct}% · Win/Loss ${m.by_cat.SME.dir_acc_pct}%`],
-["P(≥10%) AUC", `${m.clf.auc_ge_10.toFixed(3)}`, `Pop Odds AUC ${m.clf.auc_pos.toFixed(3)}`],
+["P(≥10%) AUC", `${m.clf.auc_ge_10.toFixed(3)}`, `Profit Odds AUC ${m.clf.auc_pos.toFixed(3)}`],
 ].map(([k, v, sub]) => `<div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">${k}</div><div class="font-bold text-sm tabular mt-0.5">${v}</div><div class="text-[var(--muted-foreground)]">${sub}</div></div>`).join("");
 const trEl = document.getElementById("tailRiskStrip");
 if (trEl) {
