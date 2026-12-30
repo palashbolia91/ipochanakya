@@ -8,7 +8,7 @@ X-WR-TIMEZONE:Asia/Kolkata
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
 UID:conceptia-technologies-ltd-open@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:IPO Opens: Conceptia Technologies Ltd. (SME)
@@ -17,7 +17,7 @@ URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:conceptia-technologies-ltd-close@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART:20261230T110000Z
 DTEND:20261230T113000Z
 SUMMARY:IPO Mandate Cutoff (4:30 PM): Conceptia Technologies Ltd. [APPLY]
@@ -26,7 +26,7 @@ URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:conceptia-technologies-ltd-allot@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:IPO Allotment: Conceptia Technologies Ltd.
@@ -35,7 +35,7 @@ URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:conceptia-technologies-ltd-list@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:IPO Listing Day: Conceptia Technologies Ltd.
@@ -44,79 +44,79 @@ URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:transline-technologies-ltd-open@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:IPO Opens: Transline Technologies Ltd. (Mainboard)
-DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: APPLY | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:transline-technologies-ltd-close@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART:20261230T110000Z
 DTEND:20261230T113000Z
-SUMMARY:IPO Mandate Cutoff (4:30 PM): Transline Technologies Ltd. [APPLY]
-DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: APPLY | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+SUMMARY:IPO Mandate Cutoff (4:30 PM): Transline Technologies Ltd. [AVOID]
+DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:transline-technologies-ltd-allot@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:IPO Allotment: Transline Technologies Ltd.
-DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: APPLY | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:transline-technologies-ltd-list@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:IPO Listing Day: Transline Technologies Ltd.
-DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: APPLY | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:oswal-cables-ltd-open@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:IPO Opens: Oswal Cables Ltd. (Mainboard)
-DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: SELECTIVE | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:oswal-cables-ltd-close@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART:20261230T110000Z
 DTEND:20261230T113000Z
-SUMMARY:IPO Mandate Cutoff (4:30 PM): Oswal Cables Ltd. [SELECTIVE]
-DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: SELECTIVE | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+SUMMARY:IPO Mandate Cutoff (4:30 PM): Oswal Cables Ltd. [AVOID]
+DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:oswal-cables-ltd-allot@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:IPO Allotment: Oswal Cables Ltd.
-DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: SELECTIVE | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:oswal-cables-ltd-list@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:IPO Listing Day: Oswal Cables Ltd.
-DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: SELECTIVE | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:shriram-food-industry-ltd-open@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:IPO Opens: Shriram Food Industry Ltd. (Mainboard)
@@ -125,7 +125,7 @@ URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:shriram-food-industry-ltd-close@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART:20261230T110000Z
 DTEND:20261230T113000Z
 SUMMARY:IPO Mandate Cutoff (4:30 PM): Shriram Food Industry Ltd. [AVOID]
@@ -134,7 +134,7 @@ URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:shriram-food-industry-ltd-allot@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:IPO Allotment: Shriram Food Industry Ltd.
@@ -143,101 +143,11 @@ URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
 UID:shriram-food-industry-ltd-list@ipochanakya
-DTSTAMP:20261229T213256Z
+DTSTAMP:20261230T085151Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:IPO Listing Day: Shriram Food Industry Ltd.
 DESCRIPTION:Shriram Food Industry Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:supreet-chemicals-close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261224T110000Z
-DTEND:20261224T113000Z
-SUMMARY:IPO Closes (4:30 PM): Supreet Chemicals
-DESCRIPTION:Supreet Chemicals (Mainboard) | https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:maharaja-polyfab-close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261224T110000Z
-DTEND:20261224T113000Z
-SUMMARY:IPO Closes (4:30 PM): Maharaja Polyfab
-DESCRIPTION:Maharaja Polyfab (SME) | https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:krishna-buildspace-close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261224T110000Z
-DTEND:20261224T113000Z
-SUMMARY:IPO Closes (4:30 PM): Krishna Buildspace
-DESCRIPTION:Krishna Buildspace (Mainboard) | https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:sagar-defence-engineering-close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261224T110000Z
-DTEND:20261224T113000Z
-SUMMARY:IPO Closes (4:30 PM): Sagar Defence Engineering
-DESCRIPTION:Sagar Defence Engineering (Mainboard) | https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:neptune-holidays-bse-smel-72-00-0-close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261223T110000Z
-DTEND:20261223T113000Z
-SUMMARY:IPO Closes (4:30 PM): Neptune Holidays BSE SMEL@72.00 (0%)
-DESCRIPTION:Neptune Holidays BSE SMEL@72.00 (0%) (SME) | https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:ecofuel-systems-india-nse-smel-90-00-16--close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261223T110000Z
-DTEND:20261223T113000Z
-SUMMARY:IPO Closes (4:30 PM): Ecofuel Systems India NSE SMEL@90.00 (-16.67%)
-DESCRIPTION:Ecofuel Systems India NSE SMEL@90.00 (-16.67%) (SME) | https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:ndr-invit-trust-invit-close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261222T110000Z
-DTEND:20261222T113000Z
-SUMMARY:IPO Closes (4:30 PM): NDR InvIT Trust InvIT
-DESCRIPTION:NDR InvIT Trust InvIT (Mainboard) | https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:anjali-labtech-ipol-807-40-49-8-close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261222T110000Z
-DTEND:20261222T113000Z
-SUMMARY:IPO Closes (4:30 PM): Anjali Labtech IPOL@807.40 (49.8%)
-DESCRIPTION:Anjali Labtech IPOL@807.40 (49.8%) (Mainboard) | https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:apar-advertisers-bse-smel-80-00-6-67-close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261222T110000Z
-DTEND:20261222T113000Z
-SUMMARY:IPO Closes (4:30 PM): Apar Advertisers BSE SMEL@80.00 (6.67%)
-DESCRIPTION:Apar Advertisers BSE SMEL@80.00 (6.67%) (SME) | https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:appl-containers-ipol-850-00-3-79-close@ipochanakya
-DTSTAMP:20261229T213256Z
-DTSTART:20261221T110000Z
-DTEND:20261221T113000Z
-SUMMARY:IPO Closes (4:30 PM): Appl Containers IPOL@850.00 (3.79%)
-DESCRIPTION:Appl Containers IPOL@850.00 (3.79%) (Mainboard) | https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 END:VCALENDAR

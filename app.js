@@ -393,18 +393,29 @@ return `<span class="ai-insight-badge"><svg width="13" height="13" viewBox="0 0 
 }
 function computeNextRunIst() {
 try {
+const holidays = new Set(Array.isArray(DATA.nse_holidays) ? DATA.nse_holidays : []);
 const now = new Date();
 const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
 const ist = new Date(utcMs + 5.5 * 3600000);
-const day = ist.getDay(); // 0=Sun..6=Sat
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const isTrading = d => d.getDay() >= 1 && d.getDay() <= 5 && !holidays.has(isoOf(d));
 const mins = ist.getHours() * 60 + ist.getMinutes();
 const slots = [[9 * 60, "9:00 AM IST"], [14 * 60 + 30, "2:30 PM IST"], [15 * 60 + 30, "3:30 PM IST"], [17 * 60, "5:00 PM IST"], [20 * 60, "8:00 PM IST"]];
-if (day >= 1 && day <= 5) {
+if (isTrading(ist)) {
 for (const [m, lbl] of slots) {
 if (m > mins + 1) return lbl;
 }
 }
-return (day === 5 || day === 6 || day === 0) ? "Mon 9:00 AM IST" : "Tomorrow 9:00 AM IST";
+const nextD = new Date(ist.getTime());
+for (let i = 1; i <= 10; i++) {
+nextD.setDate(nextD.getDate() + 1);
+if (isTrading(nextD)) {
+if (i === 1) return "Tomorrow 9:00 AM IST";
+const dn = nextD.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+return `${dn} 9:00 AM IST`;
+}
+}
+return "Mon 9:00 AM IST";
 } catch (e) {
 return "3:30 PM IST";
 }
@@ -626,7 +637,7 @@ return `
 <span>${esc(r.category)}</span>·${closingBadgeHtml(r)}
 </div>
 </div>
-<div class="flex flex-col items-end gap-1 shrink-0"><span class="seal-tilt shrink-0 ${sigClass(r.signal)}">${esc(r.signal)}</span>${borderlineTag(r)}</div>
+<div class="col-end shrink-0"><span class="seal-tilt shrink-0 ${sigClass(r.signal)}">${esc(r.signal)}</span>${borderlineTag(r)}</div>
 </div>
 <div class="grid grid-cols-3 gap-2 text-center bg-[var(--content)] border border-[var(--border)] rounded-xl p-2.5">
 <div><div class="text-[10px] text-[var(--muted-foreground)]">Issue ₹</div><div class="font-bold tabular text-xs sm:text-sm">₹${fmtNum(r.issue_price, 0)}</div></div>
@@ -783,11 +794,12 @@ const subMoved = (ins.source_sub_total_x !== null && ins.source_sub_total_x !== 
 ? Math.abs(Number(r.live_sub_total_x) - Number(ins.source_sub_total_x)) / Math.max(Number(ins.source_sub_total_x), 0.1) > 0.15 : false;
 const gainMoved = (ins.source_pred_gain_pct !== null && ins.source_pred_gain_pct !== undefined)
 ? Math.abs(Number(r.pred_listing_gain_pct) - Number(ins.source_pred_gain_pct)) > 1.5 : false;
+const stageMoved = (ins.source_prediction_stage && r.prediction_stage) ? (ins.source_prediction_stage !== r.prediction_stage) : false;
 const timeStale = (ins.generated_at_ist && DATA.run_timestamp_ist)
-? (ins.generated_at_ist.slice(0, 10) < DATA.run_timestamp_ist.slice(0, 10) || (ins.generated_at_ist.slice(0, 10) === DATA.run_timestamp_ist.slice(0, 10) && ins.generated_at_ist !== DATA.run_timestamp_ist && (ins.source_sub_total_x === undefined || subMoved || gainMoved)))
+? (ins.generated_at_ist.slice(0, 10) < DATA.run_timestamp_ist.slice(0, 10) || (ins.generated_at_ist.slice(0, 10) === DATA.run_timestamp_ist.slice(0, 10) && ins.generated_at_ist !== DATA.run_timestamp_ist && (ins.source_sub_total_x === undefined || subMoved || gainMoved || stageMoved)))
 : false;
-if (subMoved || gainMoved || timeStale) {
-stalePill = `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold sig-selective" title="Underlying live subscription or forecast moved since this memo was generated">Stale vs. live ML</span>`;
+if (subMoved || gainMoved || stageMoved || timeStale) {
+stalePill = `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold sig-selective" title="Underlying live subscription, forecast, or model stage moved since this memo was generated">Stale vs. live ML</span>`;
 }
 }
 const bullTxt = ins?.bull_case ? smartTrimJs(ins.bull_case, 190) : (sc?.green_flags?.[0] ? `${sc.green_flags[0].title} — ${sc.green_flags[0].detail}` : "Demand & structure drivers captured in ML forecast.");
@@ -803,7 +815,7 @@ ${borderlineTag(r)}
 <span class="text-xs text-[var(--muted-foreground)]">${esc(r.category)} · ${r.prediction_stage === "closing_day_awaiting_d3_bids" ? "D3 awaiting bids · Day-2 model" : (r.prediction_stage === "closing_day_early" ? "D3 early (<2 PM) · Day-2 model" : (r.model_used === "day2_fallback" ? "Day-2 model" : "Closing-day model"))}</span>
 </div>
 <h3 class="text-lg font-bold mt-1.5 leading-tight break-words">${esc(r.company_name)}</h3>
-<div class="text-xs text-[var(--muted-foreground)] mt-1.5 tabular drawer-meta-row">${closingBadgeHtml(r, true)}<span>Size ${fmtCr(r.issue_size_cr, 1)}</span><span>Bid upd. ${esc(r.latest_bid_time || "—")}</span><span class="src-tag src-fact" title="Exchange / RHP verified facts">FACT</span></div>
+<div class="text-xs text-[var(--muted-foreground)] mt-1.5 tabular drawer-meta-row">${closingBadgeHtml(r, true)}<span>Size ${fmtCr(r.issue_size_cr, 1)}</span><span>Bid upd. ${esc(r.latest_bid_time || "—")}</span>${r.prediction_stage === "closing_day_awaiting_d3_bids" ? `<span class="stage-wait-pill" title="Exchange D3 bids have not arrived yet — holding Day-2 model to avoid false midnight drop">D3 bids pending</span>` : (r.prediction_stage === "closing_day_early" ? `<span class="stage-wait-pill" title="Before 2:00 PM IST closing bids are still immature — holding Day-2 model">Early D3 · Day-2 model</span>` : "")}<span class="src-tag src-fact" title="Exchange / RHP verified facts">FACT</span></div>
 ${(r.allotment_date || r.listing_date || r.registrar_name) ? `<div class="text-[11px] text-[var(--muted-foreground)] mt-1 tabular drawer-dates-row">${r.allotment_date ? `<span>Allot: <strong class="text-[var(--foreground)]">${esc(r.allotment_date)}</strong></span>` : ""}${r.refund_date ? `<span>Unblock: <strong class="text-[var(--foreground)]">${esc(r.refund_date)}</strong></span>` : ""}${r.listing_date ? `<span>Lists: <strong class="text-[var(--foreground)]">${esc(r.listing_date)}</strong></span>` : ""}${r.registrar_name ? `<span>Reg: <strong class="text-[var(--foreground)]">${esc(r.registrar_name)}</strong></span>` : ""}</div>` : ""}
 ${r.company_about ? `<p class="text-[11.5px] leading-relaxed text-[var(--muted-foreground)] mt-2 pt-2 border-t border-[var(--border)]"><strong class="text-[var(--foreground)]">What they do:</strong> ${esc(r.company_about)}</p>` : ""}
 </div>
@@ -1932,7 +1944,10 @@ function renderAsbaTimeline(picks, isSandbox) {
 const el = document.getElementById("optAsbaTimeline");
 if (!el) return;
 if (!picks.length || isSandbox) { el.classList.add("hidden"); el.innerHTML = ""; return; }
-const parseD = s => s && /^\d{4}-\d{2}-\d{2}/.test(String(s)) ? new Date(String(s).slice(0, 10) + "T00:00:00").getTime() : null;
+const parseD = s => {
+const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+};
 const DAY = 86400000;
 const spans = picks.map(p => {
 const r = p.r;
@@ -1951,7 +1966,7 @@ if (lock > peak) peak = lock;
 }
 const fmtShort = ms => {
 const d = new Date(ms);
-return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
 };
 el.classList.remove("hidden");
 el.innerHTML = `
@@ -1962,7 +1977,7 @@ el.innerHTML = `
 <div class="space-y-2">${spans.map(s => {
 const l = ((s.t0 - minT) / totalSpan * 100).toFixed(1);
 const w = Math.max(((s.tEnd - s.t0) / totalSpan * 100), 6).toFixed(1);
-return `<div class="space-y-0.5">
+return `<div class="asba-item">
 <div class="flex justify-between gap-2 text-[11px] tabular">
 <span class="truncate font-semibold">${esc(s.name)} <span class="font-normal text-[var(--muted-foreground)]">(${esc(s.cat)})</span></span>
 <span class="shrink-0 text-[var(--muted-foreground)]">${fmtINR(s.cost)} · unblock ~${s.refundDt ? esc(s.refundDt.slice(5)) : fmtShort(s.tEnd)}</span>
@@ -2028,7 +2043,7 @@ const renderPans = () => pans.length ? pans.map((p, i) => `
 <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[11px] tabular">
 <span class="font-semibold">${esc(p.label)}:</span><span>${esc(p.pan)}</span>
 <button type="button" data-cpan="${i}" class="text-[var(--link)] font-bold cursor-pointer">Copy</button>
-<button type="button" data-dpan="${i}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer" aria-label="Remove">×</button>
+<button type="button" data-dpan="${i}" class="pan-del-btn" aria-label="Remove">×</button>
 </div>`).join("") : `<span class="text-[11px] text-[var(--muted-foreground)]">No PANs saved yet.</span>`;
 el.innerHTML = `
 <div class="reg-grid">${regs.map(([nm, u]) => `
