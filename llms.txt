@@ -6,7 +6,7 @@
 - Simple 1-Page Guide (Chanakya 101): https://palashbolia91.github.io/ipochanakya/101.html
 - Auto-Updating Calendar Feed (.ics): https://palashbolia91.github.io/ipochanakya/calendar.ics
 - Open Dataset (No GMP): https://palashbolia91.github.io/ipochanakya/ipo-dataset.csv | https://palashbolia91.github.io/ipochanakya/ipo-dataset.json
-- Latest Snapshot: 2026-12-30 16:44 IST (target date: 2026-12-30)
+- Latest Snapshot: 2026-12-30 22:17 IST (target date: 2026-12-30)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
@@ -22,10 +22,10 @@
 - SME Walk-Forward: MAPE 10.48%, Dir Acc 74.8%, n=139 (note: NSE SME has a +90% listing-day price cap)
 
 ## Current Open IPO Snapshot
-- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 1028.58x, Predicted Listing ₹138.38 (+70.8%), Chance of Profit 98.1%, Signal: **APPLY**
-- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 5.87x, Predicted Listing ₹106.69 (+0.7%), Chance of Profit 48.1%, Signal: **AVOID**
-- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 12.15x, Predicted Listing ₹54.63 (-4.2%), Chance of Profit 24.9%, Signal: **AVOID**
-- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 11.81x, Predicted Listing ₹271.49 (+2.5%), Chance of Profit 64.8%, Signal: **AVOID**
+- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 1037.57x, Predicted Listing ₹138.40 (+70.9%), Chance of Profit 98.1%, Signal: **APPLY**
+- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 6.09x, Predicted Listing ₹106.74 (+0.7%), Chance of Profit 47.8%, Signal: **AVOID**
+- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 12.53x, Predicted Listing ₹54.65 (-4.1%), Chance of Profit 25.0%, Signal: **AVOID**
+- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 12.20x, Predicted Listing ₹275.55 (+4.0%), Chance of Profit 72.6%, Signal: **SELECTIVE**
 
 ## Recent Track Record (Last 15 Listed — Same-Day Sync)
 - Strict Price Check (HIT ≤5%, CLOSE 5–12%, MISS >12%): 13 of 15 (HIT: 10, CLOSE: 3, MISS: 2)
