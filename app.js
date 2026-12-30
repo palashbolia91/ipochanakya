@@ -39,29 +39,28 @@ if (h >= 2) return `${h}h ${String(mm).padStart(2, "0")}m`;
 return `${h > 0 ? String(h).padStart(2, "0") + ":" : ""}${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
 };
 if (nowMs >= cut5Ms) {
-return { phase: "Closed", clock: "5:00 PM IST", cls: "ct-closed", live: false, pct: 100, tip: "Bidding & UPI mandate window closed at 5:00 PM IST" };
+return { phase: "Closed", clock: "", cls: "ct-closed", live: false, pct: 100, tip: "Bidding & UPI mandate window closed at 5:00 PM IST" };
 }
 if (isSme) {
 if (nowMs < cut4Ms) {
 const rem = cut4Ms - nowMs, mins = rem / 60000;
-return { phase: "Bids close", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : (mins <= 60 ? "ct-warn" : "ct-normal"), live: true, pct, tip: "SME bidding closes 4:00 PM IST (all categories) · UPI mandate by 5:00 PM IST" };
+return { phase: "", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : (mins <= 60 ? "ct-warn" : "ct-normal"), live: true, pct, tip: "SME bidding closes 4:00 PM IST (all categories) · UPI mandate by 5:00 PM IST" };
 }
 const rem = cut5Ms - nowMs, mins = rem / 60000;
-return { phase: "Bids closed", sub: "UPI", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : "ct-warn", live: true, pct, tip: "SME bidding closed at 4:00 PM IST — approve pending UPI mandate by 5:00 PM IST" };
+return { phase: "UPI", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : "ct-warn", live: true, pct, tip: "SME bidding closed at 4:00 PM IST — approve pending UPI mandate by 5:00 PM IST" };
 }
 if (nowMs < cut4Ms) {
 const rem = cut4Ms - nowMs, mins = rem / 60000;
-return { phase: "NII/QIB", sub: "4 PM", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : (mins <= 60 ? "ct-warn" : "ct-normal"), live: true, pct, tip: "Mainboard: NII/QIB close 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
+return { phase: "", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : (mins <= 60 ? "ct-warn" : "ct-normal"), live: true, pct, tip: "Mainboard: NII/QIB close 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
 }
 const rem = cut5Ms - nowMs, mins = rem / 60000;
-return { phase: "NII/QIB closed", sub: "Retail/UPI", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : "ct-warn", live: true, pct, tip: "NII/QIB closed at 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
+return { phase: "RII/UPI", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : "ct-warn", live: true, pct, tip: "NII/QIB closed at 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
 };
 const _renderTimerInner = info => {
 const dot = info.live ? `<span class="ct-dot ct-live-dot"></span>` : `<span class="ct-dot"></span>`;
-if (info.sub) {
-return `${dot}<span>${esc(info.phase)}</span><span class="ct-sep">·</span><span>${esc(info.sub)}</span><span class="ct-t">${esc(info.clock)}</span>`;
-}
-return `${dot}<span>${esc(info.phase)}</span><span class="ct-t">${esc(info.clock)}</span>`;
+if (!info.clock) return `${dot}<span>${esc(info.phase)}</span>`;
+if (info.phase) return `${dot}<span>${esc(info.phase)}</span><span class="ct-t">${esc(info.clock)}</span>`;
+return `${dot}<span class="ct-t">${esc(info.clock)}</span>`;
 };
 const closingBadgeHtml = (r, showDateWhenToday = false) => {
 const cd = esc(r?.close_date || "—");

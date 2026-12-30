@@ -6,7 +6,7 @@
 - Simple 1-Page Guide (Chanakya 101): https://palashbolia91.github.io/ipochanakya/101.html
 - Auto-Updating Calendar Feed (.ics): https://palashbolia91.github.io/ipochanakya/calendar.ics
 - Open Dataset (No GMP): https://palashbolia91.github.io/ipochanakya/ipo-dataset.csv | https://palashbolia91.github.io/ipochanakya/ipo-dataset.json
-- Latest Snapshot: 2026-12-30 16:26 IST (target date: 2026-12-30)
+- Latest Snapshot: 2026-12-30 16:31 IST (target date: 2026-12-30)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
