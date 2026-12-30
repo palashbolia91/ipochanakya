@@ -6,7 +6,7 @@
 - Simple 1-Page Guide (Chanakya 101): https://palashbolia91.github.io/ipochanakya/101.html
 - Auto-Updating Calendar Feed (.ics): https://palashbolia91.github.io/ipochanakya/calendar.ics
 - Open Dataset (No GMP): https://palashbolia91.github.io/ipochanakya/ipo-dataset.csv | https://palashbolia91.github.io/ipochanakya/ipo-dataset.json
-- Latest Snapshot: 2026-12-30 14:58 IST (target date: 2026-12-30)
+- Latest Snapshot: 2026-12-30 15:28 IST (target date: 2026-12-30)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
@@ -22,10 +22,10 @@
 - SME Walk-Forward: MAPE 10.48%, Dir Acc 74.8%, n=139 (note: NSE SME has a +90% listing-day price cap)
 
 ## Current Open IPO Snapshot
-- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 754.38x, Predicted Listing ₹134.96 (+66.6%), Chance of Profit 97.8%, Signal: **APPLY**
-- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 3.97x, Predicted Listing ₹105.32 (-0.6%), Chance of Profit 41.1%, Signal: **AVOID**
-- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 10.11x, Predicted Listing ₹54.34 (-4.7%), Chance of Profit 19.6%, Signal: **AVOID**
-- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 8.70x, Predicted Listing ₹270.17 (+1.9%), Chance of Profit 63.7%, Signal: **AVOID**
+- **Conceptia Technologies Ltd.** (SME, closes 2026-12-30): Issue ₹81, Live Sub 885.37x, Predicted Listing ₹135.12 (+66.8%), Chance of Profit 97.9%, Signal: **APPLY**
+- **Oswal Cables Ltd.** (Mainboard, closes 2026-12-30): Issue ₹106, Live Sub 4.65x, Predicted Listing ₹105.44 (-0.5%), Chance of Profit 42.2%, Signal: **AVOID**
+- **Shriram Food Industry Ltd.** (Mainboard, closes 2026-12-30): Issue ₹57, Live Sub 10.93x, Predicted Listing ₹54.35 (-4.7%), Chance of Profit 19.7%, Signal: **AVOID**
+- **Transline Technologies Ltd.** (Mainboard, closes 2026-12-30): Issue ₹265, Live Sub 9.86x, Predicted Listing ₹270.35 (+2.0%), Chance of Profit 63.8%, Signal: **AVOID**
 
 ## Recent Track Record (Last 15 Listed)
 - HIT/CLOSE: 13 of 15 (HIT: 10, CLOSE: 3, MISS: 2)

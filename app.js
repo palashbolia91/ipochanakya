@@ -76,22 +76,84 @@ el.classList.add("show");
 clearTimeout(toastTimer);
 toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
-function buildShareText(r) {
+function _sigEmoji(sig) {
+return sig === "APPLY" ? "🚀" : (sig === "SELECTIVE" ? "⚖️" : "🚨");
+}
+function _shortIpoName(nm) {
+return String(nm || "IPO").replace(/\s+(Limited|Ltd\.?)$/i, "").trim();
+}
+function buildXShareText(r) {
+const sig = String(r.signal || "AVOID");
+const emo = _sigEmoji(sig);
+const gainEmo = Number(r.pred_listing_gain_pct) >= 0 ? "📈" : "📉";
+const nm = _shortIpoName(r.company_name);
 const lines = [
-`${r.company_name} (${r.category}) · ${r.signal}`,
-`Issue: ₹${fmtNum(r.issue_price, 0)} | Pred. Listing: ₹${fmtNum(r.pred_listing_price, 2)} (${fmtSigned(r.pred_listing_gain_pct, 2)})`,
-`Live Sub: ${fmtX(r.live_sub_total_x, 2)} | P(>0%): ${fmtNum(r.prob_positive_pct, 0)}%`,
+`${emo} ${nm} IPO: ${sig}`,
+`${gainEmo} Pred: ${fmtSigned(r.pred_listing_gain_pct, 2)} (₹${fmtNum(r.pred_listing_price, 2)} vs ₹${fmtNum(r.issue_price, 0)})`,
 ];
+const row3 = [];
+if (r.live_qib_x !== null && r.live_qib_x !== undefined) row3.push(`🏦 QIB: ${fmtNum(r.live_qib_x, 2)}x`);
+if (r.live_sub_total_x !== null && r.live_sub_total_x !== undefined) row3.push(`📊 Sub: ${fmtNum(r.live_sub_total_x, 2)}x`);
+if (row3.length) lines.push(row3.join(" | "));
+const row4 = [];
+if (r.pe_ratio !== null && r.pe_ratio !== undefined) row4.push(`💰 P/E: ${fmtNum(r.pe_ratio, 1)}x`);
+if (r.debt_equity !== null && r.debt_equity !== undefined) row4.push(`D/E: ${fmtNum(r.debt_equity, 1)}x`);
+if (r.pat_margin_pct !== null && r.pat_margin_pct !== undefined) row4.push(`PAT: ${fmtNum(r.pat_margin_pct, 1)}%`);
+if (row4.length) lines.push(row4.join(" | "));
+lines.push("🚫 No GMP · Data only · Not SEBI advice");
+let txt = lines.join("\n");
+if (txt.length > 265) {
+lines.splice(3, 1);
+txt = lines.join("\n");
+}
+if (txt.length > 265) {
+txt = txt.slice(0, 264).trimEnd();
+}
+return txt;
+}
+function buildWhatsAppShareText(r) {
+const sig = String(r.signal || "AVOID");
+const emo = _sigEmoji(sig);
+const sigDot = sig === "APPLY" ? "🟢" : (sig === "SELECTIVE" ? "🟡" : "🔴");
+const lines = [
+`📊 *${r.company_name}* (${r.category || "IPO"})`,
+`${sigDot} *Signal: ${sig}* ${emo}`,
+"",
+"🎯 *Listing-Day Forecast*",
+`• Issue Price: ₹${fmtNum(r.issue_price, 0)}`,
+`• Pred. Listing: ₹${fmtNum(r.pred_listing_price, 2)} (${fmtSigned(r.pred_listing_gain_pct, 2)})`,
+];
+if (r.range_pm5_price) lines.push(`• ±5% Band: ${r.range_pm5_price}`);
+if (r.prob_positive_pct !== null && r.prob_positive_pct !== undefined) lines.push(`• Chance of Profit: ${fmtNum(r.prob_positive_pct, 0)}%`);
+lines.push("", "📈 *Live Subscription*");
+lines.push(`• Total: ${fmtX(r.live_sub_total_x, 2)} | QIB: ${fmtX(r.live_qib_x, 2)}`);
+lines.push(`• NII: ${fmtX(r.live_nii_x, 2)} | Retail: ${fmtX(r.live_retail_x, 2)}`);
+const fund = [];
+if (r.pe_ratio !== null && r.pe_ratio !== undefined) fund.push(`P/E (RHP): ${fmtNum(r.pe_ratio, 1)}x`);
+if (r.debt_equity !== null && r.debt_equity !== undefined) fund.push(`D/E: ${fmtNum(r.debt_equity, 1)}x`);
+const fund2 = [];
+if (r.roe_pct !== null && r.roe_pct !== undefined) fund2.push(`ROE: ${fmtNum(r.roe_pct, 1)}%`);
+if (r.pat_margin_pct !== null && r.pat_margin_pct !== undefined) fund2.push(`PAT: ${fmtNum(r.pat_margin_pct, 1)}%`);
+if (fund.length || fund2.length || r.rhp_scan?.governance_score !== undefined) {
+lines.push("", "🧾 *Fundamentals*");
+if (fund.length) lines.push(`• ${fund.join(" | ")}`);
+if (fund2.length) lines.push(`• ${fund2.join(" | ")}`);
 if (r.rhp_scan && r.rhp_scan.governance_score !== undefined && r.rhp_scan.governance_score !== null) {
-lines.push(`RHP Rubric: ${r.rhp_scan.governance_score}/100 (${r.rhp_scan.risk_grade})`);
+lines.push(`• RHP Score: ${r.rhp_scan.governance_score}/100 (${r.rhp_scan.risk_grade || "Checked"})`);
 }
-if (r.best_allot_cat) {
-const pctTxt = r.best_allot_pct !== undefined && r.best_allot_pct !== null ? ` (${fmtNum(r.best_allot_pct, 1)}%)` : "";
-lines.push(`Best Allotment Cat: ${r.best_allot_cat}${pctTxt}`);
 }
-lines.push(`Live Forecast & Odds: ${SITE_URL}`);
-lines.push(`— IPO Chanakya.AI · Bolia AI ventures (Data-driven analytics, not investment advice)`);
+lines.push("");
+if (r.close_date) lines.push(`📅 Closes: ${r.close_date}${r.closing_today === "Yes" ? " (TODAY)" : ""}`);
+if (r.best_allot_cat) lines.push(`🎲 Best Allotment: ${r.best_allot_cat}`);
+lines.push("", "🚫 Strictly No GMP · Data-driven only · Not SEBI advice");
 return lines.join("\n");
+}
+function _xWeightedLen(s) {
+let n = 0;
+for (const ch of String(s || "")) {
+n += ch.codePointAt(0) > 0x10FF ? 2 : 1;
+}
+return n;
 }
 function copyTextFallback(text) {
 const ta = document.createElement("textarea");
@@ -106,18 +168,52 @@ try { ok = document.execCommand("copy"); } catch (e) {}
 document.body.removeChild(ta);
 return ok;
 }
+let activeShareTexts = { x: "", wa: "", mode: "x" };
+function _syncSharePreview(mode) {
+activeShareTexts.mode = mode;
+const txt = mode === "wa" ? activeShareTexts.wa : activeShareTexts.x;
+const box = document.getElementById("sharePreviewBox");
+const cnt = document.getElementById("shareCharCount");
+if (box) box.textContent = txt;
+if (cnt) cnt.textContent = mode === "x" ? `${_xWeightedLen(txt)}/280 chars` : "WhatsApp (no limit)";
+document.getElementById("shareTabX")?.classList.toggle("active", mode === "x");
+document.getElementById("shareTabWa")?.classList.toggle("active", mode === "wa");
+}
+function closeShareModal() {
+document.getElementById("shareModal")?.classList.add("hidden");
+}
 function shareIpo(r) {
 if (!r) return;
-const text = buildShareText(r);
+const xTxt = buildXShareText(r);
+const waTxt = buildWhatsAppShareText(r);
+activeShareTexts = { x: xTxt, wa: waTxt, mode: "x" };
+const modal = document.getElementById("shareModal");
+if (!modal) return;
+document.getElementById("shareModalSub").textContent = `${r.company_name} · ${r.signal}`;
+document.getElementById("shareXLink").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(xTxt)}`;
+document.getElementById("shareWaLink").href = `https://wa.me/?text=${encodeURIComponent(waTxt)}`;
+_syncSharePreview("x");
+modal.classList.remove("hidden");
+trackEvent("ipo_share_open", { ipo: r.company_name, signal: r.signal || "" });
+}
+document.getElementById("shareBackdrop")?.addEventListener("click", closeShareModal);
+document.getElementById("shareCloseBtn")?.addEventListener("click", closeShareModal);
+document.getElementById("shareTabX")?.addEventListener("click", () => _syncSharePreview("x"));
+document.getElementById("shareTabWa")?.addEventListener("click", () => _syncSharePreview("wa"));
+document.getElementById("shareXLink")?.addEventListener("click", () => trackEvent("ipo_share_click", { channel: "x" }));
+document.getElementById("shareWaLink")?.addEventListener("click", () => trackEvent("ipo_share_click", { channel: "whatsapp" }));
+document.getElementById("shareCopyBtn")?.addEventListener("click", () => {
+const txt = activeShareTexts.mode === "wa" ? activeShareTexts.wa : activeShareTexts.x;
+const lbl = activeShareTexts.mode === "wa" ? "WhatsApp" : "X";
 if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(text).then(
-() => showToast("Copied! Ready for WhatsApp / X"),
-() => showToast(copyTextFallback(text) ? "Copied! Ready for WhatsApp / X" : "Could not copy — please try again")
+navigator.clipboard.writeText(txt).then(
+() => showToast(`Copied ${lbl} message!`),
+() => showToast(copyTextFallback(txt) ? `Copied ${lbl} message!` : "Could not copy")
 );
 } else {
-showToast(copyTextFallback(text) ? "Copied! Ready for WhatsApp / X" : "Could not copy — please try again");
+showToast(copyTextFallback(txt) ? `Copied ${lbl} message!` : "Could not copy");
 }
-}
+});
 let currentFilter = "all";
 let currentLiveView = (typeof window !== "undefined" && window.innerWidth < 768) ? "cards" : "table";
 let lastSortedLive = [];
@@ -649,6 +745,7 @@ ${aiInsightBadge(true)}
 </td>
 <td class="py-2 px-3 text-right whitespace-nowrap">
 <div class="inline-flex items-center gap-1.5">
+<button type="button" data-share="${idx}" class="share-btn px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[11px] font-semibold text-[var(--foreground)]" title="Share on X or WhatsApp">Share</button>
 <a href="#capitalOptimizerCard" data-addopt="${idx}" class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[11px] font-semibold text-[var(--foreground)] transition">+ Optimizer</a>
 <span class="text-[11px] font-semibold text-[var(--link)]">Details →</span>
 </div>
@@ -710,7 +807,7 @@ switchLiveSub("optimizer");
 document.querySelectorAll("#liveTableBody [data-watch], #liveCardsWrap [data-watch]").forEach(btn => {
 btn.addEventListener("click", e => { e.stopPropagation(); toggleWatch(btn.dataset.watch); });
 });
-document.querySelectorAll("#liveCardsWrap [data-share]").forEach(btn => {
+document.querySelectorAll("#liveTableBody [data-share], #liveCardsWrap [data-share]").forEach(btn => {
 btn.addEventListener("click", e => { e.stopPropagation(); shareIpo(lastSortedLive[Number(btn.dataset.share)]); });
 });
 document.querySelectorAll("#liveTableBody tr[data-idx], #liveCardsWrap [data-idx]").forEach(el => {
@@ -961,7 +1058,7 @@ ${odds.map(o => `
 </details>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
 <button id="drawerShareBtn" type="button" class="share-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
-Share Summary (WhatsApp / X)
+Share (X / WhatsApp)
 </button>
 ${r.allotment_url ? `<a href="${esc(r.allotment_url)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--link)] transition">Check Allotment ↗</a>` : ""}
 ${r.rhp_url ? `<a href="${esc(r.rhp_url)}" target="_blank" rel="noopener noreferrer" title="${isZip ? "Downloads a ZIP archive from NSE/SEBI" : "Opens official SEBI RHP filing"}" class="drawer-rhp-full w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Official SEBI RHP${isZip ? " (ZIP)" : ""} ↗</a>` : ""}
@@ -1126,7 +1223,13 @@ lastDrawerTrigger = null;
 }
 }
 document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+document.addEventListener("keydown", e => {
+if (e.key === "Escape") {
+const sm = document.getElementById("shareModal");
+if (sm && !sm.classList.contains("hidden")) { closeShareModal(); return; }
+closeDrawer();
+}
+});
 function solveCapitalOptimizer(rows, totalBudget, posOnly, minOdds, incSpecial, panCount = 1) {
 const pans = Math.max(1, Math.min(10, Math.round(Number(panCount || 1))));
 const minP = Number(minOdds || 0);
