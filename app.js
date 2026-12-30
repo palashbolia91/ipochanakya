@@ -23,14 +23,55 @@ const borderlineTag = r => (r && r.signal === "APPLY" && Number(r.pred_listing_g
 ? `<span class="borderline-pill" title="Within 1.5 pp of the +10.0% APPLY cutoff — check QIB &amp; fundamentals closely">Borderline</span>` : "";
 const sigOrder = s => s === "APPLY" ? 0 : (s === "SELECTIVE" ? 1 : 2);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const _closingCountdownInfo = (closeDateIso, category = "Mainboard") => {
+const m = String(closeDateIso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+if (!m) return null;
+const isSme = String(category || "").toLowerCase() === "sme";
+const cut4Ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 10, 30, 0);
+const cut5Ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 11, 30, 0);
+const nowMs = Date.now();
+const fmtLeft = ms => {
+const tm = Math.max(0, Math.floor(ms / 60000));
+const h = Math.floor(tm / 60), mm = tm % 60;
+return h > 0 ? `${h}h ${String(mm).padStart(2, "0")}m` : `${mm}m`;
+};
+if (nowMs >= cut5Ms) return { text: "Closed", cls: "ct-closed", tip: "Bidding & UPI mandate window closed at 5:00 PM IST" };
+if (isSme) {
+if (nowMs < cut4Ms) {
+const tm = Math.floor((cut4Ms - nowMs) / 60000);
+return { text: `${fmtLeft(cut4Ms - nowMs)} to bid`, cls: tm <= 30 ? "ct-urgent" : (tm <= 120 ? "ct-warn" : "ct-normal"), tip: "SME bidding closes 4:00 PM IST (all categories) · UPI mandate by 5:00 PM IST" };
+}
+const tm = Math.floor((cut5Ms - nowMs) / 60000);
+return { text: `Bids closed · Mandate ${fmtLeft(cut5Ms - nowMs)}`, cls: tm <= 30 ? "ct-urgent" : "ct-warn", tip: "SME bidding closed at 4:00 PM IST — approve pending UPI mandate by 5:00 PM IST" };
+}
+if (nowMs < cut4Ms) {
+const tm = Math.floor((cut4Ms - nowMs) / 60000);
+return { text: `${fmtLeft(cut5Ms - nowMs)} left`, cls: tm <= 30 ? "ct-urgent" : (tm <= 120 ? "ct-warn" : "ct-normal"), tip: "Mainboard: NII/QIB close 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
+}
+const tm = Math.floor((cut5Ms - nowMs) / 60000);
+return { text: `Retail/UPI ${fmtLeft(cut5Ms - nowMs)}`, cls: tm <= 30 ? "ct-urgent" : "ct-warn", tip: "NII/QIB closed at 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
+};
 const closingBadgeHtml = (r, showDateWhenToday = false) => {
 const cd = esc(r?.close_date || "—");
+const cat = esc(r?.category || "Mainboard");
 if (r?.closing_today === "Yes") {
 const lbl = showDateWhenToday && r?.close_date ? `Closes TODAY (${cd})` : "Closes Today";
-return `<span class="px-1.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-extrabold tracking-wide whitespace-nowrap">${lbl}</span>`;
+const info = _closingCountdownInfo(r?.close_date, r?.category);
+const timer = info ? `<span class="js-close-timer ct-pill ${info.cls}" data-close="${cd}" data-cat="${cat}" title="${esc(info.tip)}">⏱ ${esc(info.text)}</span>` : "";
+return `<span class="inline-flex flex-wrap items-center gap-1"><span class="px-1.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-extrabold tracking-wide whitespace-nowrap">${lbl}</span>${timer}</span>`;
 }
 return `<strong class="text-[11px] font-bold text-[var(--foreground)] tabular whitespace-nowrap">Closes ${cd}</strong>`;
 };
+function tickClosingTimers() {
+document.querySelectorAll(".js-close-timer[data-close]").forEach(el => {
+const info = _closingCountdownInfo(el.getAttribute("data-close"), el.getAttribute("data-cat"));
+if (!info) return;
+el.textContent = `⏱ ${info.text}`;
+el.className = `js-close-timer ct-pill ${info.cls}`;
+el.title = info.tip;
+});
+}
+if (typeof setInterval === "function") setInterval(tickClosingTimers, 30000);
 const WATCH_KEY = "chanakya_watchlist_v1";
 const SITE_URL = "https://palashbolia91.github.io/ipochanakya/";
 let watchedIds = new Set();
@@ -447,10 +488,10 @@ el.innerHTML = `
 <span class="font-semibold" style="color:var(--error)">${avoidCnt} AVOID</span>
 ${avgGain !== null ? `<span class="opacity-40">·</span><span class="text-[var(--muted-foreground)]">Avg <strong class="text-[var(--foreground)]">${fmtSigned(avgGain, 2)}</strong></span>` : ""}
 </div>
-${l15N ? `<button type="button" data-jump="track" class="jump-btn px-2.5 py-1 rounded-full text-[11px] font-semibold ${pillCls} tabular cursor-pointer hover:opacity-90 transition whitespace-nowrap">Last ${l15N}: ${hits}/${l15N} Hit/Close · ${avgApe.toFixed(1)}% err →</button>` : ""}
+${l15N ? `<button type="button" data-jump="track" class="jump-btn px-2.5 py-1 rounded-full text-[11px] font-semibold ${pillCls} tabular cursor-pointer hover:opacity-90 transition whitespace-nowrap" title="Strict Price Check: HIT ≤5%, CLOSE 5–12%, MISS >12%">Last ${l15N}: ${hits}/${l15N} ≤12% err · ${avgApe.toFixed(1)}% avg →</button>` : ""}
 `;
 const link = document.getElementById("liveTrackLink");
-if (link && l15N) link.textContent = `Last ${l15N} Check: ${hits}/${l15N} Hit/Close (${avgApe.toFixed(1)}% avg err) → View Track Record`;
+if (link && l15N) link.textContent = `Last ${l15N} Price Check: ${hits}/${l15N} within ±12% (${avgApe.toFixed(1)}% avg err) → View Track Record`;
 }
 function initHeader() {
 const span = DATA.model?.dataset_span || {};
@@ -2261,7 +2302,7 @@ const rowsHtml = ys.rows.map(r => `
 </tr>`).join("");
 el.innerHTML = `
 <div class="flex flex-wrap items-center justify-between gap-2">
-<span class="text-[var(--muted-foreground)]">${ys.total_ipos || 0} Indian IPOs · Verified facts only (strictly no GMP)</span>
+<span class="text-[var(--muted-foreground)]">${ys.total_ipos || 0} Indian IPOs (through ${esc((DATA.model?.dataset_span?.max_date) || DATA.model?.trained_through_date || "latest retrain")} · updated Sundays) · Strictly no GMP</span>
 <div class="flex items-center gap-2">
 <a href="./ipo-dataset.csv" download class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold text-[11px]">Download CSV ↓</a>
 <a href="./ipo-dataset.json" download class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold text-[11px]">Download JSON ↓</a>
