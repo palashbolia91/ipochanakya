@@ -387,6 +387,42 @@ const optBadge = document.getElementById("optAiBadgeSlot");
 if (optBadge) optBadge.innerHTML = aiInsightBadge();
 const convBadge = document.getElementById("convAiBadgeSlot");
 if (convBadge) convBadge.innerHTML = aiInsightBadge();
+renderFooterCheckpoints();
+}
+function renderFooterCheckpoints() {
+const el = document.getElementById("footerCheckpoints");
+if (!el) return;
+const cp = DATA.schedule_checkpoints;
+if (!cp || !cp.mode) { el.style.display = "none"; return; }
+el.style.display = "";
+const now = new Date();
+const ist = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 5.5 * 3600000);
+const istIso = `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, "0")}-${String(ist.getDate()).padStart(2, "0")}`;
+const istMins = ist.getHours() * 60 + ist.getMinutes();
+const isToday = cp.date === istIso;
+const slots = Array.isArray(cp.slots) ? cp.slots : [];
+let doneCnt = 0;
+const pillsHtml = slots.map(s => {
+let st = s.status || "pending";
+if (st === "pending" && isToday && typeof s.mins === "number" && istMins > s.mins + 55) st = "overdue";
+if (st === "done") doneCnt++;
+const icon = st === "done" ? "✓" : (st === "missed" ? "✗" : (st === "overdue" ? "!" : "○"));
+const cls = st === "done" ? "cp-done" : (st === "missed" ? "cp-missed" : (st === "overdue" ? "cp-overdue" : "cp-pending"));
+const statusTxt = st === "done" ? "Done" : (st === "missed" ? "Missed" : (st === "overdue" ? "Delayed" : "Due"));
+const actualSub = (st === "done" && s.actual && s.actual !== s.time) ? ` <span class="cp-sub">(${esc(s.actual)})</span>` : "";
+const tip = st === "done"
+? `${s.time} IST — Completed${s.actual ? ` at ${s.actual} IST` : ""}${s.source ? ` (${s.source})` : ""}`
+: (st === "missed" ? `${s.time} IST — No run logged in window` : (st === "overdue" ? `${s.time} IST — Waiting for GitHub Actions` : `${s.time} IST — Scheduled`));
+return `<span class="cp-pill ${cls}" title="${esc(tip)}">${icon} ${esc(s.label)}${actualSub} <span class="cp-sub">· ${statusTxt}</span></span>`;
+}).join("");
+const rightMeta = slots.length
+? `<span class="tabular text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${doneCnt}/${slots.length}</strong> done · ${esc(cp.date)}</span>`
+: `<span class="tabular text-[var(--muted-foreground)]">${esc(cp.date)}</span>`;
+const extraHtml = (cp.extra_runs && cp.extra_runs.length)
+? `<span class="cp-pill cp-done">✓ Manual: ${esc(cp.extra_runs.join(", "))} IST</span>`
+: "";
+const bodyHtml = pillsHtml || `<span class="cp-pill cp-pending">No daily runs · Next: Sun 20:00 IST (Retrain)</span>${extraHtml}`;
+el.innerHTML = `<div class="cp-head"><span class="font-bold text-[var(--foreground)]">${esc(cp.label)}</span>${rightMeta}</div><div class="cp-list">${bodyHtml}</div><div class="text-[10px] opacity-80">${esc(cp.note || "")}</div>`;
 }
 function aiInsightBadge(shortLbl = false) {
 return `<span class="ai-insight-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z" fill="#ECCB92"/><path d="M19 16L19.8 18.2L22 19L19.8 19.8L19 22L18.2 19.8L16 19L18.2 18.2L19 16Z" fill="#93CBFA"/></svg>${shortLbl ? "AI" : "Chanakya AI Insight"}</span>`;
@@ -409,6 +445,7 @@ if (m > mins + 1) return lbl;
 const nextD = new Date(ist.getTime());
 for (let i = 1; i <= 10; i++) {
 nextD.setDate(nextD.getDate() + 1);
+if (nextD.getDay() === 0) return "Sun 8:00 PM IST (Retrain)";
 if (isTrading(nextD)) {
 if (i === 1) return "Tomorrow 9:00 AM IST";
 const dn = nextD.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
