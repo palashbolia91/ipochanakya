@@ -27,29 +27,41 @@ const _closingCountdownInfo = (closeDateIso, category = "Mainboard") => {
 const m = String(closeDateIso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
 if (!m) return null;
 const isSme = String(category || "").toLowerCase() === "sme";
+const startMs = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 4, 30, 0);
 const cut4Ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 10, 30, 0);
 const cut5Ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 11, 30, 0);
 const nowMs = Date.now();
-const fmtLeft = ms => {
-const tm = Math.max(0, Math.floor(ms / 60000));
-const h = Math.floor(tm / 60), mm = tm % 60;
-return h > 0 ? `${h}h ${String(mm).padStart(2, "0")}m` : `${mm}m`;
+const pct = Math.max(0, Math.min(100, ((nowMs - startMs) / (cut5Ms - startMs)) * 100));
+const fmtClock = ms => {
+const ts = Math.max(0, Math.floor(ms / 1000));
+const h = Math.floor(ts / 3600), mm = Math.floor((ts % 3600) / 60), ss = ts % 60;
+if (h >= 2) return `${h}h ${String(mm).padStart(2, "0")}m`;
+return `${h > 0 ? String(h).padStart(2, "0") + ":" : ""}${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
 };
-if (nowMs >= cut5Ms) return { text: "Closed", cls: "ct-closed", tip: "Bidding & UPI mandate window closed at 5:00 PM IST" };
+if (nowMs >= cut5Ms) {
+return { phase: "Closed", clock: "5:00 PM IST", cls: "ct-closed", live: false, pct: 100, tip: "Bidding & UPI mandate window closed at 5:00 PM IST" };
+}
 if (isSme) {
 if (nowMs < cut4Ms) {
-const tm = Math.floor((cut4Ms - nowMs) / 60000);
-return { text: `${fmtLeft(cut4Ms - nowMs)} to bid`, cls: tm <= 30 ? "ct-urgent" : (tm <= 120 ? "ct-warn" : "ct-normal"), tip: "SME bidding closes 4:00 PM IST (all categories) · UPI mandate by 5:00 PM IST" };
+const rem = cut4Ms - nowMs, mins = rem / 60000;
+return { phase: "Bids close", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : (mins <= 60 ? "ct-warn" : "ct-normal"), live: true, pct, tip: "SME bidding closes 4:00 PM IST (all categories) · UPI mandate by 5:00 PM IST" };
 }
-const tm = Math.floor((cut5Ms - nowMs) / 60000);
-return { text: `Bids closed · Mandate ${fmtLeft(cut5Ms - nowMs)}`, cls: tm <= 30 ? "ct-urgent" : "ct-warn", tip: "SME bidding closed at 4:00 PM IST — approve pending UPI mandate by 5:00 PM IST" };
+const rem = cut5Ms - nowMs, mins = rem / 60000;
+return { phase: "Bids closed", sub: "UPI", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : "ct-warn", live: true, pct, tip: "SME bidding closed at 4:00 PM IST — approve pending UPI mandate by 5:00 PM IST" };
 }
 if (nowMs < cut4Ms) {
-const tm = Math.floor((cut4Ms - nowMs) / 60000);
-return { text: `${fmtLeft(cut5Ms - nowMs)} left`, cls: tm <= 30 ? "ct-urgent" : (tm <= 120 ? "ct-warn" : "ct-normal"), tip: "Mainboard: NII/QIB close 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
+const rem = cut4Ms - nowMs, mins = rem / 60000;
+return { phase: "NII/QIB", sub: "4 PM", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : (mins <= 60 ? "ct-warn" : "ct-normal"), live: true, pct, tip: "Mainboard: NII/QIB close 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
 }
-const tm = Math.floor((cut5Ms - nowMs) / 60000);
-return { text: `Retail/UPI ${fmtLeft(cut5Ms - nowMs)}`, cls: tm <= 30 ? "ct-urgent" : "ct-warn", tip: "NII/QIB closed at 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
+const rem = cut5Ms - nowMs, mins = rem / 60000;
+return { phase: "NII/QIB closed", sub: "Retail/UPI", clock: fmtClock(rem), cls: mins <= 15 ? "ct-urgent" : "ct-warn", live: true, pct, tip: "NII/QIB closed at 4:00 PM IST · Retail bidding & UPI mandate close 5:00 PM IST" };
+};
+const _renderTimerInner = info => {
+const dot = info.live ? `<span class="ct-dot ct-live-dot"></span>` : `<span class="ct-dot"></span>`;
+if (info.sub) {
+return `${dot}<span>${esc(info.phase)}</span><span class="ct-sep">·</span><span>${esc(info.sub)}</span><span class="ct-t">${esc(info.clock)}</span>`;
+}
+return `${dot}<span>${esc(info.phase)}</span><span class="ct-t">${esc(info.clock)}</span>`;
 };
 const closingBadgeHtml = (r, showDateWhenToday = false) => {
 const cd = esc(r?.close_date || "—");
@@ -57,21 +69,44 @@ const cat = esc(r?.category || "Mainboard");
 if (r?.closing_today === "Yes") {
 const lbl = showDateWhenToday && r?.close_date ? `Closes TODAY (${cd})` : "Closes Today";
 const info = _closingCountdownInfo(r?.close_date, r?.category);
-const timer = info ? `<span class="js-close-timer ct-pill ${info.cls}" data-close="${cd}" data-cat="${cat}" title="${esc(info.tip)}">⏱ ${esc(info.text)}</span>` : "";
-return `<span class="inline-flex flex-wrap items-center gap-1"><span class="px-1.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-extrabold tracking-wide whitespace-nowrap">${lbl}</span>${timer}</span>`;
+const timer = info ? `<span class="js-close-timer ct-pill ${info.cls}" data-close="${cd}" data-cat="${cat}" title="${esc(info.tip)}">${_renderTimerInner(info)}</span>` : "";
+return `<span class="inline-flex flex-wrap items-center gap-1.5"><span class="px-1.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-extrabold tracking-wide whitespace-nowrap">${lbl}</span>${timer}</span>`;
 }
 return `<strong class="text-[11px] font-bold text-[var(--foreground)] tabular whitespace-nowrap">Closes ${cd}</strong>`;
+};
+const closingDrawerStripHtml = r => {
+if (r?.closing_today !== "Yes") return "";
+const info = _closingCountdownInfo(r?.close_date, r?.category);
+if (!info) return "";
+const isSme = String(r?.category || "").toLowerCase() === "sme";
+const barClr = info.cls === "ct-urgent" ? "var(--error)" : (info.cls === "ct-warn" ? "var(--warning)" : (info.cls === "ct-closed" ? "var(--muted-foreground)" : "var(--primary)"));
+const cd = esc(r?.close_date || "");
+const cat = esc(r?.category || "Mainboard");
+return `<div class="ct-drawer-bar js-close-bar" data-close="${cd}" data-cat="${cat}">
+<div class="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
+<span class="font-bold text-[var(--foreground)]">${isSme ? "SME Final-Day Window" : "Mainboard Final-Day Window"}</span>
+<span class="text-[var(--muted-foreground)] tabular">10 AM · <strong class="text-[var(--foreground)]">4 PM ${isSme ? "All Bids" : "NII/QIB"}</strong> · <strong class="text-[var(--foreground)]">5 PM ${isSme ? "UPI" : "Retail/UPI"}</strong></span>
+</div>
+<div class="ct-track"><div class="ct-fill js-close-fill" style="width:${info.pct.toFixed(1)}%;background:${barClr}"></div><div class="ct-mark4" style="left:85.7%" title="4:00 PM IST cutoff"></div></div>
+</div>`;
 };
 function tickClosingTimers() {
 document.querySelectorAll(".js-close-timer[data-close]").forEach(el => {
 const info = _closingCountdownInfo(el.getAttribute("data-close"), el.getAttribute("data-cat"));
 if (!info) return;
-el.textContent = `⏱ ${info.text}`;
+el.innerHTML = _renderTimerInner(info);
 el.className = `js-close-timer ct-pill ${info.cls}`;
 el.title = info.tip;
 });
+document.querySelectorAll(".js-close-bar[data-close]").forEach(bar => {
+const info = _closingCountdownInfo(bar.getAttribute("data-close"), bar.getAttribute("data-cat"));
+const fill = bar.querySelector(".js-close-fill");
+if (!info || !fill) return;
+fill.style.width = `${info.pct.toFixed(1)}%`;
+fill.style.background = info.cls === "ct-urgent" ? "var(--error)" : (info.cls === "ct-warn" ? "var(--warning)" : (info.cls === "ct-closed" ? "var(--muted-foreground)" : "var(--primary)"));
+});
 }
-if (typeof setInterval === "function") setInterval(tickClosingTimers, 30000);
+if (typeof setInterval === "function") setInterval(tickClosingTimers, 1000);
 const WATCH_KEY = "chanakya_watchlist_v1";
 const SITE_URL = "https://palashbolia91.github.io/ipochanakya/";
 let watchedIds = new Set();
@@ -991,6 +1026,7 @@ ${borderlineTag(r)}
 </div>
 <h3 class="text-lg font-bold mt-1.5 leading-tight break-words">${esc(r.company_name)}</h3>
 <div class="text-xs text-[var(--muted-foreground)] mt-1.5 tabular drawer-meta-row">${closingBadgeHtml(r, true)}<span>Size ${fmtCr(r.issue_size_cr, 1)}</span><span>Bid upd. ${esc(r.latest_bid_time || "—")}</span>${r.prediction_stage === "closing_day_awaiting_d3_bids" ? `<span class="stage-wait-pill" title="Exchange D3 bids have not arrived yet — holding Day-2 model to avoid false midnight drop">D3 bids pending</span>` : (r.prediction_stage === "closing_day_early" ? `<span class="stage-wait-pill" title="Before 2:00 PM IST closing bids are still immature — holding Day-2 model">Early D3 · Day-2 model</span>` : "")}<span class="src-tag src-fact" title="Exchange / RHP verified facts">FACT</span></div>
+${closingDrawerStripHtml(r)}
 ${(r.allotment_date || r.listing_date || r.registrar_name) ? `<div class="text-[11px] text-[var(--muted-foreground)] mt-1 tabular drawer-dates-row">${r.allotment_date ? `<span>Allot: <strong class="text-[var(--foreground)]">${esc(r.allotment_date)}</strong></span>` : ""}${r.refund_date ? `<span>Unblock: <strong class="text-[var(--foreground)]">${esc(r.refund_date)}</strong></span>` : ""}${r.listing_date ? `<span>Lists: <strong class="text-[var(--foreground)]">${esc(r.listing_date)}</strong></span>` : ""}${r.registrar_name ? `<span>Reg: <strong class="text-[var(--foreground)]">${esc(r.registrar_name)}</strong></span>` : ""}</div>` : ""}
 ${r.company_about ? `<p class="text-[11.5px] leading-relaxed text-[var(--muted-foreground)] mt-2 pt-2 border-t border-[var(--border)]"><strong class="text-[var(--foreground)]">What they do:</strong> ${esc(r.company_about)}</p>` : ""}
 </div>
