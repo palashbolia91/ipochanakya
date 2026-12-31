@@ -7,147 +7,39 @@ X-WR-CALNAME:IPO Chanakya.AI — Indian IPO Dates
 X-WR-TIMEZONE:Asia/Kolkata
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 BEGIN:VEVENT
-UID:conceptia-technologies-ltd-open@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:IPO Opens: Conceptia Technologies Ltd. (SME)
-DESCRIPTION:Conceptia Technologies Ltd. (SME) | Model signal: APPLY | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:conceptia-technologies-ltd-close@ipochanakya
-DTSTAMP:20261230T164805Z
+UID:conceptia-technologies-close@ipochanakya
+DTSTAMP:20261231T112038Z
 DTSTART:20261230T110000Z
 DTEND:20261230T113000Z
-SUMMARY:IPO Mandate Cutoff (4:30 PM): Conceptia Technologies Ltd. [APPLY]
-DESCRIPTION:Conceptia Technologies Ltd. (SME) | Model signal: APPLY | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+SUMMARY:IPO Closes (4:30 PM): Conceptia Technologies
+DESCRIPTION:Conceptia Technologies (SME) | https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
-UID:conceptia-technologies-ltd-allot@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:IPO Allotment: Conceptia Technologies Ltd.
-DESCRIPTION:Conceptia Technologies Ltd. (SME) | Model signal: APPLY | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:conceptia-technologies-ltd-list@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:IPO Listing Day: Conceptia Technologies Ltd.
-DESCRIPTION:Conceptia Technologies Ltd. (SME) | Model signal: APPLY | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:transline-technologies-ltd-open@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:IPO Opens: Transline Technologies Ltd. (Mainboard)
-DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: SELECTIVE | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:transline-technologies-ltd-close@ipochanakya
-DTSTAMP:20261230T164805Z
+UID:transline-technologies-close@ipochanakya
+DTSTAMP:20261231T112038Z
 DTSTART:20261230T110000Z
 DTEND:20261230T113000Z
-SUMMARY:IPO Mandate Cutoff (4:30 PM): Transline Technologies Ltd. [SELECTIVE]
-DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: SELECTIVE | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+SUMMARY:IPO Closes (4:30 PM): Transline Technologies
+DESCRIPTION:Transline Technologies (Mainboard) | https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
-UID:transline-technologies-ltd-allot@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:IPO Allotment: Transline Technologies Ltd.
-DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: SELECTIVE | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:transline-technologies-ltd-list@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:IPO Listing Day: Transline Technologies Ltd.
-DESCRIPTION:Transline Technologies Ltd. (Mainboard) | Model signal: SELECTIVE | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:oswal-cables-ltd-open@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:IPO Opens: Oswal Cables Ltd. (Mainboard)
-DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:oswal-cables-ltd-close@ipochanakya
-DTSTAMP:20261230T164805Z
+UID:oswal-cables-close@ipochanakya
+DTSTAMP:20261231T112038Z
 DTSTART:20261230T110000Z
 DTEND:20261230T113000Z
-SUMMARY:IPO Mandate Cutoff (4:30 PM): Oswal Cables Ltd. [AVOID]
-DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+SUMMARY:IPO Closes (4:30 PM): Oswal Cables
+DESCRIPTION:Oswal Cables (Mainboard) | https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 BEGIN:VEVENT
-UID:oswal-cables-ltd-allot@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:IPO Allotment: Oswal Cables Ltd.
-DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:oswal-cables-ltd-list@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:IPO Listing Day: Oswal Cables Ltd.
-DESCRIPTION:Oswal Cables Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:shriram-food-industry-ltd-open@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:IPO Opens: Shriram Food Industry Ltd. (Mainboard)
-DESCRIPTION:Shriram Food Industry Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:shriram-food-industry-ltd-close@ipochanakya
-DTSTAMP:20261230T164805Z
+UID:shriram-food-industry-close@ipochanakya
+DTSTAMP:20261231T112038Z
 DTSTART:20261230T110000Z
 DTEND:20261230T113000Z
-SUMMARY:IPO Mandate Cutoff (4:30 PM): Shriram Food Industry Ltd. [AVOID]
-DESCRIPTION:Shriram Food Industry Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:shriram-food-industry-ltd-allot@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:IPO Allotment: Shriram Food Industry Ltd.
-DESCRIPTION:Shriram Food Industry Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
-URL:https://palashbolia91.github.io/ipochanakya/
-END:VEVENT
-BEGIN:VEVENT
-UID:shriram-food-industry-ltd-list@ipochanakya
-DTSTAMP:20261230T164805Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:IPO Listing Day: Shriram Food Industry Ltd.
-DESCRIPTION:Shriram Food Industry Ltd. (Mainboard) | Model signal: AVOID | Strictly no GMP. https://palashbolia91.github.io/ipochanakya/
+SUMMARY:IPO Closes (4:30 PM): Shriram Food Industry
+DESCRIPTION:Shriram Food Industry (Mainboard) | https://palashbolia91.github.io/ipochanakya/
 URL:https://palashbolia91.github.io/ipochanakya/
 END:VEVENT
 END:VCALENDAR
