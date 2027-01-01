@@ -6,7 +6,7 @@
 - Simple 1-Page Guide (Chanakya 101): https://palashbolia91.github.io/ipochanakya/101.html
 - Auto-Updating Calendar Feed (.ics): https://palashbolia91.github.io/ipochanakya/calendar.ics
 - Open Dataset (No GMP): https://palashbolia91.github.io/ipochanakya/ipo-dataset.csv | https://palashbolia91.github.io/ipochanakya/ipo-dataset.json
-- Latest Snapshot: 2027-01-01 12:58 IST (target date: 2027-01-01)
+- Latest Snapshot: 2027-01-01 17:02 IST (target date: 2027-01-01)
 - Publisher: Bolia AI ventures
 - Access: Free, web-based, India (en-IN)
 
@@ -22,7 +22,7 @@
 - SME Walk-Forward: MAPE 10.48%, Dir Acc 74.8%, n=139 (note: NSE SME has a +90% listing-day price cap)
 
 ## Current Open IPO Snapshot
-- No open Indian IPOs are currently active in the 2027-01-01 12:58 IST snapshot. Check the Track Record and Last 15 Listed section on the live dashboard for recent outcomes.
+- No open Indian IPOs are currently active in the 2027-01-01 17:02 IST snapshot. Check the Track Record and Last 15 Listed section on the live dashboard for recent outcomes.
 
 ## Recent Track Record (Last 15 Listed — Same-Day Sync)
 - Strict Price Check (HIT ≤5%, CLOSE 5–12%, MISS >12%): 13 of 15 (HIT: 10, CLOSE: 3, MISS: 2)
