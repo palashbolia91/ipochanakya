@@ -1309,11 +1309,106 @@ lastDrawerTrigger = null;
 document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => {
 if (e.key === "Escape") {
+const ny = document.getElementById("nyOverlay");
+if (ny && !ny.classList.contains("hidden")) { closeNyOverlay(); return; }
 const sm = document.getElementById("shareModal");
 if (sm && !sm.classList.contains("hidden")) { closeShareModal(); return; }
 closeDrawer();
+} else if (e.key === "Enter") {
+const ny = document.getElementById("nyOverlay");
+if (ny && !ny.classList.contains("hidden")) { closeNyOverlay(); }
 }
 });
+let nyTimer = null, nyRaf = null, nyClosed = false;
+function closeNyOverlay() {
+if (nyClosed) return;
+nyClosed = true;
+if (nyTimer) { clearInterval(nyTimer); nyTimer = null; }
+if (nyRaf) { cancelAnimationFrame(nyRaf); nyRaf = null; }
+const ov = document.getElementById("nyOverlay");
+if (!ov) return;
+ov.classList.add("ny-hide");
+document.body.style.overflow = "";
+setTimeout(() => ov.classList.add("hidden"), 390);
+trackEvent("new_year_2027_dismiss");
+}
+function initNewYearBanner() {
+const ov = document.getElementById("nyOverlay");
+if (!ov) return;
+const nowIst = new Date(Date.now() + new Date().getTimezoneOffset() * 60000 + 5.5 * 3600000);
+const iso = `${nowIst.getFullYear()}-${String(nowIst.getMonth() + 1).padStart(2, "0")}-${String(nowIst.getDate()).padStart(2, "0")}`;
+if (iso > "2027-01-07" && !window.__FORCE_NY) return;
+ov.classList.remove("hidden");
+document.body.style.overflow = "hidden";
+document.getElementById("nyEnterBtn")?.addEventListener("click", closeNyOverlay);
+let left = 5;
+const lbl = document.getElementById("nyCountdown");
+const fill = document.getElementById("nyBarFill");
+if (fill) requestAnimationFrame(() => { fill.style.transform = `scaleX(${(left - 1) / 5})`; });
+nyTimer = setInterval(() => {
+left -= 1;
+if (left <= 0) { closeNyOverlay(); return; }
+if (lbl) lbl.textContent = `Entering site in ${left}s…`;
+if (fill) fill.style.transform = `scaleX(${Math.max(0, (left - 1) / 5)})`;
+}, 1000);
+const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cvs = document.getElementById("nyCanvas");
+if (!cvs || reduce) return;
+const ctx = cvs.getContext("2d");
+if (!ctx) return;
+const resize = () => { cvs.width = window.innerWidth; cvs.height = window.innerHeight; };
+resize();
+window.addEventListener("resize", resize);
+const palette = ["#FFF3C4", "#ECCB92", "#F59E0B", "#34D399", "#FB7185", "#7DD3FC", "#FDE68A"];
+const parts = [];
+const spawnBurst = (cx, cy, count, scale = 1) => {
+const clr = palette[Math.floor(Math.random() * palette.length)];
+for (let i = 0; i < count; i++) {
+const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+const spd = (2.6 + Math.random() * 6.8) * scale;
+parts.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, decay: 0.008 + Math.random() * 0.011, r: 1.6 + Math.random() * 2.5, clr, ring: true });
+}
+};
+const w = () => cvs.width, h = () => cvs.height;
+spawnBurst(w() * 0.16, h() * 0.24, 46, 1.15);
+spawnBurst(w() * 0.84, h() * 0.22, 46, 1.15);
+spawnBurst(w() * 0.50, h() * 0.13, 38, 0.95);
+spawnBurst(w() * 0.12, h() * 0.68, 36, 0.95);
+spawnBurst(w() * 0.88, h() * 0.66, 36, 0.95);
+spawnBurst(w() * 0.30, h() * 0.84, 28, 0.8);
+let tick = 0;
+const loop = () => {
+if (nyClosed) return;
+tick++;
+ctx.fillStyle = "rgba(7, 6, 13, 0.18)";
+ctx.fillRect(0, 0, w(), h());
+if (tick % 20 === 0) {
+spawnBurst(w() * (0.08 + Math.random() * 0.84), h() * (0.10 + Math.random() * 0.68), 32 + Math.floor(Math.random() * 22), 0.85 + Math.random() * 0.45);
+}
+for (let i = parts.length - 1; i >= 0; i--) {
+const p = parts[i];
+p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.vx *= 0.986; p.life -= p.decay;
+if (p.life <= 0) { parts.splice(i, 1); continue; }
+ctx.globalAlpha = p.life;
+ctx.fillStyle = p.clr;
+ctx.beginPath();
+ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+ctx.fill();
+if (p.life > 0.25) {
+ctx.strokeStyle = p.clr;
+ctx.lineWidth = 1.1;
+ctx.beginPath();
+ctx.moveTo(p.x, p.y);
+ctx.lineTo(p.x - p.vx * 4.5, p.y - p.vy * 4.5);
+ctx.stroke();
+}
+}
+ctx.globalAlpha = 1;
+nyRaf = requestAnimationFrame(loop);
+};
+loop();
+}
+initNewYearBanner();
 function solveCapitalOptimizer(rows, totalBudget, posOnly, minOdds, incSpecial, panCount = 1) {
 const pans = Math.max(1, Math.min(10, Math.round(Number(panCount || 1))));
 const minP = Number(minOdds || 0);
